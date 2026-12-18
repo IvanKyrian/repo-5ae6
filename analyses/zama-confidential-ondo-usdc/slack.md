@@ -1,0 +1,9 @@
+@[name] sharing the review of the Zama route into our Confidential Ondo USDC vault here: [link]
+
+**TL;DR: the 12% is real but it's ~85% ZAMA incentives. Holding through Zama adds admin and infra risk we don't need, so if we do it, we should enter via Zama and unwrap straight away.**
+- **The yield is mostly ZAMA and shrinks with our size.** Today it's ~2% base + ~10.6% ZAMA. It jumped from 7–8% because a new campaign with 69% more tokens started yesterday, and that campaign ends on 16 Jan. Our own deposit dilutes it: ~11.1% at $1M, ~9.9% at $2M, ~7.5% at $5M at today's ZAMA price. ZAMA is −45% since launch, with a big unlock around 2 Feb.
+- **The Zama stack is controlled by a 3-of-6 multisig of EOAs with no timelock.** It can upgrade the contract holding 99.996% of the vault's shares, block any address, or pause; a single one of 15 pauser keys can also halt everything. Every exit through Zama needs 7 of 13 KMS nodes to sign a decryption. The cUSDC pool was already frozen for 2–3 days in May (court order plus a Zama block).
+- **Privacy is worth nothing to us.** Wraps, unwraps and batch totals are public, and single-depositor batches have published exact amounts.
+- **There's a clean way around it.** Deposit through the batcher, unwrap to plain re7coUSDC straight away, and hold that. Public holders earn the same ZAMA, claimable on-chain on Merkl (confidential holders depend on Zama paying them off-chain), and we exit directly through Morpho, as 88% of exits already do. That cuts our Zama exposure to about a day. A cleaner alternative is whitelisting our wallet on the gate (we control it), if Zama is OK with it.
+
+I think we could do $1–2M via that route: test with $10k first, sell ZAMA as we claim it, waive the Labs perf fee on our own money, and review on 16 Jan. Open questions for Zama are in section 5. Let me know what you think. Thanks!
