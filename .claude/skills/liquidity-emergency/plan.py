@@ -617,6 +617,7 @@ def main():
             plan_repay(rb, st, a, key, d, o)
     else:
         plan_exchange(rb, st, a, key, d, o)
+    o(f"_{rb.d.get('skill_version', '')}_")
     print(o.text())
 
 

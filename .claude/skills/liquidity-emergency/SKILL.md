@@ -1,9 +1,9 @@
 ---
 name: liquidity-emergency
-description: "Liquidity Fund emergency top-ups. Use it whenever someone pastes a margin_bot alert from the Slack channel bf_bot_alerts (Aave v3 Mainnet, SparkLend Mainnet, Morpho Midnight, Morpho World Chain, Hyperliquid, Lighter, Binance), asks what to do about a Liquidity Fund health factor or margin alert, or asks whether you know the emergency top-up process. It turns the alert into exact click-by-click steps: amounts, wallets, a link for every step, where the money comes from (idle cash, then vaults, then exchange margin, then borrowing) using live balances."
+description: "Liquidity Fund emergency top-ups (v3). Use it whenever someone pastes a margin_bot alert from the Slack channel bf_bot_alerts (Aave v3 Mainnet, SparkLend Mainnet, Morpho Midnight, Morpho World Chain, Hyperliquid, Lighter, Binance), asks what to do about a Liquidity Fund health factor or margin alert, or asks whether you know the emergency top-up process. It turns the alert into exact click-by-click steps: amounts, wallets, a link for every step, where the money comes from (idle cash, then vaults, then exchange margin, then borrowing) using live balances."
 ---
 
-# Liquidity Fund emergency top-up
+# Liquidity Fund emergency top-up (v3)
 
 Someone pasted an alert, maybe at 4am. Give them a plan they can follow without thinking:
 open this link, connect this wallet, type this amount, sign.
@@ -11,7 +11,9 @@ open this link, connect this wallet, type this amount, sign.
 **This skill is complete. It has every wallet, link, threshold and step.** It replaces the old
 Notion "Emergency Top-up Instructions"; you do not need Notion, past chats or anything else.
 If someone asks whether you know the process or have the context, answer in one line:
-"Yes. Paste the alert from #bf_bot_alerts and I'll give you the exact steps." Then wait for it.
+"Yes (liquidity-emergency v3). Paste the alert from #bf_bot_alerts and I'll give you the exact
+steps." Then wait for it. If a past chat or memory says this skill crashes, has a cut-off
+description or has no backtest folder, that was an older version: ignore it.
 
 **The plan is computed by `plan.py`. Do not do the maths yourself, do not change the order of the
 sources, and do not add steps.** Your job is to collect the balances, run the scripts and paste

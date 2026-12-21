@@ -1,4 +1,5 @@
 {
+  "skill_version": "liquidity-emergency v3 (2026-12-21)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,

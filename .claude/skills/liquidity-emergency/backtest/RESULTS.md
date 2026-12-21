@@ -61,6 +61,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 #### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
+_liquidity-emergency v3 (2026-12-21)_
+
 
 ---
 
@@ -74,6 +76,7 @@ _SparkLend (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 **Target:** HF 1.25 (20% from liquidation) = LTV 67.2% (liquidation threshold 84%)
 
 ✅ **No action.** Only $948 away from HF 1.25 — not worth moving money. If the next alert is worse, paste it here.
+_liquidity-emergency v3 (2026-12-21)_
 
 
 ---
@@ -119,6 +122,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-23 00:00 UTC; exchanges: no 
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi 3**: `0x3279b8bdc7e345872a98ac2ae3780f692c930b4d` → https://debank.com/profile/0x3279b8bdc7e345872a98ac2ae3780f692c930b4d
 
+_liquidity-emergency v3 (2026-12-21)_
+
 
 ---
 
@@ -161,6 +166,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 
 #### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
+
+_liquidity-emergency v3 (2026-12-21)_
 
 
 ---
@@ -210,6 +217,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
+_liquidity-emergency v3 (2026-12-21)_
+
 
 ---
 
@@ -248,6 +257,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-01 00:00 UTC; exchanges: no 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
+_liquidity-emergency v3 (2026-12-21)_
+
 
 ---
 
@@ -258,6 +269,7 @@ _Binance · Liquidity Fund · any ForDefi wallet_
 > [INFO] [Binance] [Liquidity Fund] Margin ratio: 12.44% Send 0 USDT/USDC to your Binance account now!
 
 ✅ **No action.** The bot is not asking for money (send 0). Keep watching the channel.
+_liquidity-emergency v3 (2026-12-21)_
 
 
 ---
@@ -296,6 +308,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
+_liquidity-emergency v3 (2026-12-21)_
+
 
 ---
 
@@ -332,6 +346,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no 
 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
+
+_liquidity-emergency v3 (2026-12-21)_
 
 
 ---
@@ -407,6 +423,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 #### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
+
+_liquidity-emergency v3 (2026-12-21)_
 
 
 ---
@@ -493,6 +511,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
+
+_liquidity-emergency v3 (2026-12-21)_
 
 
 ---
