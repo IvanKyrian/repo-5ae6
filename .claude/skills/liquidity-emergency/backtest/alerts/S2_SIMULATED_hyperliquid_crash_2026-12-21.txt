@@ -1,0 +1,1 @@
+[CRITICAL] [Hyperliquid] [Liquidity Fund (ForDefi)] Margin ratio 71.20%. Send 3,500,000 USDC.

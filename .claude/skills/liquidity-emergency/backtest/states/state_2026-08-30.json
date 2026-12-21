@@ -1,0 +1,28 @@
+{
+ "as_of": "wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no data",
+ "prices": {},
+ "cash": [
+  {
+   "wallet": "FD1",
+   "chain": "arb",
+   "symbol": "USDC",
+   "amount": 668230.07
+  },
+  {
+   "wallet": "FD1",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 1328427.89
+  },
+  {
+   "wallet": "FD2",
+   "chain": "eth",
+   "symbol": "USDT",
+   "amount": 294783.18
+  }
+ ],
+ "wsteth_idle": [],
+ "vaults": [],
+ "exchanges": {},
+ "levered": {}
+}

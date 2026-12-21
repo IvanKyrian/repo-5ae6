@@ -1,0 +1,88 @@
+{
+ "as_of": "wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z",
+ "prices": {
+  "wstETH": 1854.073363273605,
+  "WBTC": 45190.0
+ },
+ "cash": [
+  {
+   "wallet": "FD2",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 200000.02
+  },
+  {
+   "wallet": "INFLOWS",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 54248.79
+  }
+ ],
+ "wsteth_idle": [],
+ "vaults": [
+  {
+   "id": "aerie",
+   "wallet": "FD2",
+   "usd": 573040.85
+  },
+  {
+   "id": "venice",
+   "wallet": "FD1",
+   "usd": 1001057.95
+  },
+  {
+   "id": "venice",
+   "wallet": "INFLOWS",
+   "usd": 1961595.21
+  }
+ ],
+ "exchanges": {
+  "hyperliquid": {
+   "can_pull": 1132791.226055557,
+   "can_add": 0.0,
+   "margin_ratio": 0.15155082795912136,
+   "as_of": "2026-12-21T17:48Z"
+  },
+  "lighter": {
+   "can_pull": 517957.47620910127,
+   "can_add": 0.0,
+   "margin_ratio": 0.08356073311382634,
+   "as_of": "2026-12-21T17:48Z"
+  },
+  "binance": {
+   "can_pull": 198605.51722345618,
+   "can_add": 0.0,
+   "margin_ratio": 0.006616376219770647,
+   "as_of": "2026-12-21T17:48Z"
+  }
+ },
+ "levered": {
+  "midnight_wsteth": {
+   "collateral_usd": 5605152.271,
+   "collateral_units": 3023.1556,
+   "debt_usd": 3671637.4603,
+   "position_name": "Fixed term \u2192 2026-12-25 \u00b7 3673416.84 USDC at maturity"
+  },
+  "aave_wsteth": {
+   "collateral_usd": 5284109.0853,
+   "collateral_units": 2850.0,
+   "debt_usd": 3542322.3883,
+   "health_rate": 1.235397,
+   "position_name": "Lending"
+  },
+  "spark_wsteth": {
+   "collateral_usd": 2169770.143,
+   "collateral_units": 1170.272,
+   "debt_usd": 1338173.6207,
+   "health_rate": 1.37139,
+   "position_name": "Lending"
+  },
+  "wld_wbtc": {
+   "collateral_usd": 1221196.484,
+   "collateral_units": 27.0236,
+   "debt_usd": 701206.9426,
+   "health_rate": 1.495557,
+   "position_name": "Lending"
+  }
+ }
+}

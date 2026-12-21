@@ -1,0 +1,343 @@
+{
+  "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
+  "fund": "Liquidity Fund",
+  "target_distance_to_liquidation": 0.2,
+  "escalate_to": "Royce / Ivan",
+  "wallets": {
+    "FD1": {
+      "name": "ForDefi 1",
+      "address": "0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352"
+    },
+    "FD2": {
+      "name": "ForDefi 2",
+      "address": "0x95e153C9677A2241868D80cD01E43B0B7AB39568"
+    },
+    "FD3": {
+      "name": "ForDefi 3",
+      "address": "0x3279b8bdc7e345872a98ac2ae3780f692c930b4d"
+    },
+    "INFLOWS": {
+      "name": "ForDefi Inflows",
+      "address": "0x36139F642BeF1df67d7b2818FAf10BE181012734"
+    }
+  },
+  "chains": {
+    "eth": "Ethereum",
+    "arb": "Arbitrum",
+    "base": "Base",
+    "world": "World Chain",
+    "op": "Optimism",
+    "plume": "Plume",
+    "hyper": "HyperEVM"
+  },
+  "links": {
+    "fordefi": "https://app.fordefi.com",
+    "debank": "https://debank.com/profile/{address}",
+    "bungee": "https://www.bungee.exchange",
+    "transporter": "https://app.transporter.io",
+    "swap_eth": "https://swap.defillama.com/?chain=ethereum&from={from}&tab=swap&to={to}",
+    "binance_transfer": "https://www.binance.com/en/my/wallet/account/main"
+  },
+  "tokens": {
+    "eth": {
+      "USDC": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "USDT": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "USDS": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+      "DAI": "0x6b175474e89094c44da98b954eedeac495271d0f"
+    }
+  },
+  "stablecoins": [
+    "USDC",
+    "USDC.e",
+    "USDT",
+    "USDS",
+    "DAI",
+    "USDT0"
+  ],
+  "min_source_usd": 5000,
+  "levered_positions": {
+    "aave_wsteth": {
+      "name": "wstETH Levered Basis AAVE",
+      "protocol": "Aave v3 (Ethereum Core market)",
+      "wallet": "FD2",
+      "chain": "eth",
+      "alert_tag": "Aave v3 Mainnet",
+      "lt": 0.82,
+      "collateral": "wstETH",
+      "debt": "USDC",
+      "repay_accepts": [
+        "USDC"
+      ],
+      "link": "https://app.aave.com/?marketName=proto_mainnet_v3",
+      "pms": {
+        "protocol": "Aave V3",
+        "position_index": "aave3-USDC_wstETH"
+      },
+      "can_lend_wsteth_to": [
+        "midnight_wsteth"
+      ],
+      "can_borrow_for_margin": true,
+      "steps": {
+        "repay": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "Under **Your borrows** → USDC → **Repay**",
+          "Amount **{amount} USDC** → Repay → sign in ForDefi"
+        ],
+        "withdraw": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "Under **Your supplies** → wstETH → **Withdraw**",
+          "Amount **{amount} wstETH** → Withdraw → sign in ForDefi"
+        ],
+        "borrow": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "Under **Your borrows** (or **Assets to borrow**) → USDC → **Borrow**",
+          "Amount **{amount} USDC** → Borrow → sign in ForDefi"
+        ]
+      }
+    },
+    "spark_wsteth": {
+      "name": "wstETH Levered Basis Spark",
+      "protocol": "SparkLend (Ethereum)",
+      "wallet": "FD2",
+      "chain": "eth",
+      "alert_tag": "SparkLend Mainnet",
+      "lt": 0.84,
+      "collateral": "wstETH",
+      "debt": "USDS",
+      "repay_accepts": [
+        "USDC",
+        "USDS"
+      ],
+      "link": "https://app.spark.finance/my-portfolio",
+      "pms": {
+        "protocol": "Spark",
+        "position_index": "spark-USDS_wstETH"
+      },
+      "can_lend_wsteth_to": [
+        "midnight_wsteth"
+      ],
+      "can_borrow_for_margin": true,
+      "steps": {
+        "repay": [
+          "Open {link} (scroll down to your borrow)",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "Borrow USDS → **Repay** → choose **USDC** as the token you pay with (the app swaps it to USDS)",
+          "Amount **{amount}** → Repay → sign in ForDefi"
+        ],
+        "withdraw": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "Your supplies → wstETH → **Withdraw**",
+          "Amount **{amount} wstETH** → Withdraw → sign in ForDefi"
+        ],
+        "borrow": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "**Borrow** → USDC",
+          "Amount **{amount} USDC** → Borrow → sign in ForDefi"
+        ]
+      }
+    },
+    "midnight_wsteth": {
+      "name": "wstETH Levered Basis Morpho Midnight",
+      "protocol": "Morpho Midnight (fixed term, Ethereum)",
+      "wallet": "FD2",
+      "chain": "eth",
+      "alert_tag": "Morpho Midnight",
+      "lt": 0.86,
+      "collateral": "wstETH",
+      "debt": "USDC",
+      "fix_by": "add_collateral",
+      "wsteth_sources": [
+        "aave_wsteth",
+        "spark_wsteth"
+      ],
+      "link": "https://markets.morpho.org/portfolio",
+      "pms": {
+        "protocol": "Morpho",
+        "chain": "eth",
+        "position_index": "0x20db6336fa557dab4d29e3d6c3eaca63d99911b8d9106c4642c165b054ce4f03"
+      },
+      "can_borrow_for_margin": false,
+      "steps": {
+        "add_collateral": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+          "Open the **wstETH/USDC** position (maturity {maturity})",
+          "**Supply** collateral → **{amount} wstETH** → sign in ForDefi"
+        ]
+      },
+      "_note": "Fixed-term market 0x20db…4f03 matures 2026-12-25 15:00 UTC. When it is rolled, update position_index and maturity here."
+    },
+    "wld_wbtc": {
+      "name": "WBTC Levered Basis Morpho WLD",
+      "protocol": "Morpho (World Chain)",
+      "wallet": "FD1",
+      "chain": "world",
+      "alert_tag": "Morpho World Chain",
+      "lt": 0.86,
+      "collateral": "WBTC",
+      "debt": "USDC.e",
+      "repay_accepts": [
+        "USDC.e",
+        "USDC"
+      ],
+      "repay_token_note": "The debt is **USDC.e** on World Chain (0x79A02482A880bCE3F13e09Da970dC34db4CD24d1). When you bridge, choose USDC.e on World Chain as the token you receive.",
+      "link": "https://app.morpho.org/world-chain/variable/0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69/usdc-wbtc#market",
+      "pms": {
+        "protocol": "Morpho",
+        "position_index": "0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69"
+      },
+      "can_borrow_for_margin": false,
+      "steps": {
+        "repay": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension (World Chain)",
+          "**Repay** → amount **{amount} USDC.e** → sign in ForDefi"
+        ]
+      }
+    }
+  },
+  "exchanges": {
+    "hyperliquid": {
+      "name": "Hyperliquid",
+      "alert_tag": "Hyperliquid",
+      "wallet": "FD1",
+      "deposit_chain": "arb",
+      "deposit_token": "USDC",
+      "link": "https://app.hyperliquid.xyz/portfolio",
+      "kl_account_match": "hyperliquid",
+      "steps": {
+        "deposit": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension",
+          "**Deposit** → USDC from **Arbitrum** → **{amount}** → sign in ForDefi (arrives in ~1 min)"
+        ],
+        "isolated": [
+          "Open https://app.hyperliquid.xyz/trade/{market}",
+          "Bottom panel **Positions** → row **{market}** → click the pencil next to **Margin**",
+          "**Add** **{amount} USDC** to the isolated margin → confirm"
+        ],
+        "withdraw": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension",
+          "**Withdraw** → **{amount} USDC** → it arrives as USDC on **Arbitrum** in {wallet} (~5 min)"
+        ]
+      }
+    },
+    "lighter": {
+      "name": "Lighter",
+      "alert_tag": "Lighter",
+      "wallet": "FD1",
+      "deposit_chain": "eth",
+      "deposit_token": "USDC",
+      "link": "https://app.lighter.xyz/portfolio",
+      "kl_account_match": "lighter",
+      "steps": {
+        "deposit": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension",
+          "**Deposit** → destination token **USDC (Perps)** → method **Wallet**",
+          "Select USDC (Ethereum) → **{amount}** → sign in ForDefi"
+        ],
+        "withdraw": [
+          "Open {link}",
+          "Connect **{wallet}** with the ForDefi extension",
+          "**Withdraw** → **Fast** → USDC **{amount}** → chain **{chain}** → recipient **{wallet}** → sign in ForDefi"
+        ]
+      }
+    },
+    "binance": {
+      "name": "Binance",
+      "alert_tag": "Binance",
+      "wallet": "ANY",
+      "deposit_chain": "eth",
+      "deposit_token": "USDC or USDT",
+      "deposit_address": "0x74b89d59cda41426f4593d0c9cb5a6c1d5fa0827",
+      "link": "https://www.binance.com/en/my/wallet/account/main",
+      "kl_account_match": "binance",
+      "never_source": true,
+      "never_source_reason": "Binance withdrawals need Falcon to send the codes, so they are too slow at night.",
+      "steps": {
+        "deposit": [
+          "Open {fordefi} → select the wallet that holds the funds ({wallet})",
+          "**Send** **{amount} USDC** (or USDT) on **Ethereum** to the Binance deposit address **0x74b89d59cda41426f4593d0c9cb5a6c1d5fa0827** → sign",
+          "When it lands (~3 min), open {link} → **Transfer** → from **Spot** to **USDⓈ-M Futures** → {amount}"
+        ]
+      }
+    }
+  },
+  "vaults": [
+    {
+      "id": "aerie",
+      "name": "Aerie x Plume USDC Core (Morpho vault)",
+      "chain": "eth",
+      "token": "USDC",
+      "link": "https://app.plume.org/lend/aerie",
+      "pms": {
+        "protocol": "Morpho",
+        "position_index": "Aerie x Plume USDC Core"
+      },
+      "steps": [
+        "Open {link}",
+        "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+        "**Withdraw** → **{amount} USDC** → sign in ForDefi"
+      ]
+    },
+    {
+      "id": "venice",
+      "name": "Re7 Venice ecosystem USDC (Morpho vault)",
+      "chain": "base",
+      "token": "USDC",
+      "link": "https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc",
+      "pms": {
+        "protocol": "Morpho",
+        "position_index": "Venice ecosystem"
+      },
+      "steps": [
+        "Open {link}",
+        "Connect **{wallet}** with the ForDefi extension (Base)",
+        "**Withdraw** → **{amount} USDC** → sign in ForDefi"
+      ]
+    },
+    {
+      "id": "sky_savings",
+      "name": "Sky Savings (Savings USDS)",
+      "chain": "eth",
+      "token": "USDS",
+      "link": "https://app.sky.money/earn/savings",
+      "pms": {
+        "protocol": "Sky",
+        "position_index": "Savings USDS"
+      },
+      "steps": [
+        "Open {link}",
+        "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+        "**Withdraw** → **{amount} USDS** → sign in ForDefi"
+      ],
+      "_note": "Only 'Savings USDS' is instant. 'Staked USDS' (ForDefi 3) has no instant liquidity and is NOT a source."
+    },
+    {
+      "id": "uni_usdc_usdg",
+      "name": "USDC/USDG Uniswap pool",
+      "chain": "eth",
+      "token": "USDC",
+      "link": "https://app.uniswap.org/portfolio/pools",
+      "pms": {
+        "protocol_contains": "Uniswap",
+        "symbol_in": [
+          "USDG",
+          "USDC"
+        ]
+      },
+      "steps": [
+        "Open {link}",
+        "Connect **{wallet}** with the ForDefi extension",
+        "Open the USDC/USDG position → **Remove liquidity** 100% → sign in ForDefi"
+      ]
+    }
+  ]
+}

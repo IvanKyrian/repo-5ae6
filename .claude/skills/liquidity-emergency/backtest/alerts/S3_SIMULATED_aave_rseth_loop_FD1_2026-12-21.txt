@@ -1,0 +1,4 @@
+[WARNING] [Aave v3 Mainnet] [Ethereum Mainnet] [0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352] ForDefi Class AB: Liquidity Fund
+Health factor 1.029 (alert &lt; 1.05)
+Distance to liquidation: 2.8% collateral price drop
+Collateral $13,649,452 | Debt $12,604,242 | LTV 92.34% (liq threshold 95.00%)

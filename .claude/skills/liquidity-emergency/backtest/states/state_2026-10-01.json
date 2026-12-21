@@ -1,0 +1,39 @@
+{
+ "as_of": "wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no data",
+ "prices": {
+  "wstETH": 3367.867302486756
+ },
+ "cash": [
+  {
+   "wallet": "FD1",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 620451.51
+  }
+ ],
+ "wsteth_idle": [],
+ "vaults": [
+  {
+   "id": "aerie",
+   "wallet": "FD2",
+   "usd": 300244.99
+  }
+ ],
+ "exchanges": {},
+ "levered": {
+  "spark_wsteth": {
+   "collateral_usd": 13678175.0967,
+   "collateral_units": 4061.3759,
+   "debt_usd": 8990996.6303,
+   "health_rate": 1.266917,
+   "position_name": "Lending"
+  },
+  "aave_wsteth": {
+   "collateral_usd": 7105848.0661,
+   "collateral_units": 2109.8955,
+   "debt_usd": 4563106.4393,
+   "health_rate": 1.250008,
+   "position_name": "Lending"
+  }
+ }
+}

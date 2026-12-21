@@ -1,0 +1,74 @@
+{
+ "as_of": "wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no data",
+ "prices": {
+  "WBTC": 44845.0,
+  "wstETH": 1731.493923493835
+ },
+ "cash": [
+  {
+   "wallet": "FD1",
+   "chain": "eth",
+   "symbol": "USDT",
+   "amount": 199788.93
+  },
+  {
+   "wallet": "INFLOWS",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 54248.79
+  }
+ ],
+ "wsteth_idle": [],
+ "vaults": [
+  {
+   "id": "aerie",
+   "wallet": "FD2",
+   "usd": 572464.24
+  },
+  {
+   "id": "sky_savings",
+   "wallet": "FD1",
+   "usd": 503714.08
+  },
+  {
+   "id": "venice",
+   "wallet": "FD1",
+   "usd": 1000010.76
+  },
+  {
+   "id": "venice",
+   "wallet": "INFLOWS",
+   "usd": 1956460.58
+  }
+ ],
+ "exchanges": {},
+ "levered": {
+  "wld_wbtc": {
+   "collateral_usd": 1211873.342,
+   "collateral_units": 27.0236,
+   "debt_usd": 701111.6509,
+   "health_rate": 1.501772,
+   "position_name": "Lending"
+  },
+  "midnight_wsteth": {
+   "collateral_usd": 5754023.7282,
+   "collateral_units": 3323.1556,
+   "debt_usd": 3668985.6387,
+   "position_name": "Fixed term \u2192 2026-12-25 \u00b7 3673416.84 USDC at maturity"
+  },
+  "aave_wsteth": {
+   "collateral_usd": 4415309.5049,
+   "collateral_units": 2550.0,
+   "debt_usd": 2640203.0108,
+   "health_rate": 1.382007,
+   "position_name": "Lending"
+  },
+  "spark_wsteth": {
+   "collateral_usd": 2026318.8568,
+   "collateral_units": 1170.272,
+   "debt_usd": 1087227.2385,
+   "health_rate": 1.578047,
+   "position_name": "Lending"
+  }
+ }
+}

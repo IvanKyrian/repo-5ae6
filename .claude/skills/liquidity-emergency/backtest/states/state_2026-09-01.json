@@ -1,0 +1,16 @@
+{
+ "as_of": "wallets/vaults PMS snapshot 2026-09-01 00:00 UTC; exchanges: no data",
+ "prices": {},
+ "cash": [
+  {
+   "wallet": "FD1",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 1148597.09
+  }
+ ],
+ "wsteth_idle": [],
+ "vaults": [],
+ "exchanges": {},
+ "levered": {}
+}
