@@ -1,5 +1,5 @@
 {
-  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)",
+  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,
@@ -288,7 +288,7 @@
   "vaults": [
     {
       "id": "aerie",
-      "name": "Aerie x Plume USDC Core (Morpho vault)",
+      "name": "Aerie x Plume USDC Core",
       "chain": "eth",
       "token": "USDC",
       "link": "https://app.plume.org/lend/aerie",
@@ -304,7 +304,7 @@
     },
     {
       "id": "venice",
-      "name": "Re7 Venice ecosystem USDC (Morpho vault)",
+      "name": "Morpho Lend Re7 VVV Vault",
       "chain": "base",
       "token": "USDC",
       "link": "https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc",
@@ -320,7 +320,7 @@
     },
     {
       "id": "sky_savings",
-      "name": "Sky Savings (Savings USDS)",
+      "name": "Sky Savings",
       "chain": "eth",
       "token": "USDS",
       "link": "https://app.sky.money/earn/savings",
@@ -337,7 +337,7 @@
     },
     {
       "id": "uni_usdc_usdg",
-      "name": "USDC/USDG Uniswap pool",
+      "name": "USDC/USDG Uniswap Pool",
       "chain": "eth",
       "token": "USDC",
       "link": "https://app.uniswap.org/portfolio/pools",
@@ -359,6 +359,10 @@
     {
       "when": "2026-12-21 19:27 UTC",
       "what": "positions and money sources can be added by message"
+    },
+    {
+      "when": "2026-12-21 19:34 UTC",
+      "what": "names as in the portfolio sheet and Notion"
     }
   ],
   "step_templates": {
@@ -403,5 +407,6 @@
       "Connect **{wallet}** with the ForDefi extension (Ethereum)",
       "**Withdraw** → **{amount} USDC** → sign in ForDefi"
     ]
-  }
+  },
+  "_names": "Names are the ones in Ivan's portfolio sheet and Notion: 'Positions that are likely at risk' (levered_positions) and 'Positions to source cash from' (vaults). Never rename them."
 }
