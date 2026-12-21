@@ -482,7 +482,7 @@ def plan_midnight(rb, st, a, key, d, o):
     o()
     idle = sum(r["amount"] for r in st.get("wsteth_idle", []) if r["wallet"] == lp["wallet"])
     need = max(0, units - math.floor(idle))
-    options, skipped = [], []
+    options, skipped, hfs = [], [], []
     for sk in lp["wsteth_sources"]:
         s = st.get("levered", {}).get(sk)
         if not s:
@@ -491,6 +491,7 @@ def plan_midnight(rb, st, a, key, d, o):
         s_t = slp["lt"] * (1 - d)
         cu, du = s["collateral_units"], s["debt_usd"]
         hf_now = cu * px * slp["lt"] / du if du > 0 else float("inf")
+        hfs.append((hf_now, slp["name"]))
         if hf_now < 1:  # already liquidatable: never take wstETH from it
             skipped.append(f"{slp['name']} is at HF {hf_now:.2f}, it can be liquidated")
             continue
@@ -498,23 +499,29 @@ def plan_midnight(rb, st, a, key, d, o):
             skipped.append(f"{slp['name']} only has {cu:,.0f} wstETH")
             continue
         R = max(0.0, du - (cu - need) * px * s_t)
-        hf_after = ((cu - need) * px * slp["lt"]) / max(du - ceil_to(R, 1000), 1.0)
+        left = du - (ceil_to(R, 1000) if R > 0 else 0)
+        hf_after = (cu - need) * px * slp["lt"] / left if left > 0 else float("inf")
         options.append({"R": ceil_to(R, 1000) if R > 0 else 0, "key": sk, "hf_after": hf_after})
     options.sort(key=lambda x: (x["R"], -x["hf_after"]))
     if need > 0 and not options:
+        first = (f"Repay first the position with the highest health factor: {max(hfs)[1]} (HF {max(hfs)[0]:.2f}); "
+                 f"paste its alert here for the steps. " if hfs else "")
         o(f"⚠️ Neither AAVE nor Spark can give {need} wstETH ({'; '.join(skipped) or 'no balances'}). "
-          f"Call {rb.d['escalate_to']}.")
+          f"{first}Call {rb.d['escalate_to']}.")
         return
     used, backups = [], []
     if need > 0:
         best = options[0]
         slp = rb.levered[best["key"]]
         why = ("no repay needed" if best["R"] == 0 else f"repay {usd(best['R'])} USDC there first")
-        o(f"**Take it from {slp['name']}**: {why}; it stays at HF ≈ {best['hf_after']:.2f} after the withdrawal.")
+        after = ("it has no debt left, so it stays safe" if best["hf_after"] == float("inf")
+                 else f"it stays at HF ≈ {best['hf_after']:.2f} after the withdrawal")
+        o(f"**Take it from {slp['name']}**: {why}; {after}.")
         if len(options) > 1:
             alt = options[1]
             alt_why = "no repay needed" if alt["R"] == 0 else f"{usd(alt['R'])} USDC repay"
-            o(f"_(Backup: {rb.levered[alt['key']]['name']} — {alt_why}, HF ≈ {alt['hf_after']:.2f} after.)_")
+            alt_after = "no debt left" if alt["hf_after"] == float("inf") else f"HF ≈ {alt['hf_after']:.2f} after"
+            o(f"_(Backup: {rb.levered[alt['key']]['name']} — {alt_why}, {alt_after}.)_")
         o()
         if best["R"] > 0:
             used, short_by, backups = source_cash(rb, st, best["R"], "crash", slp["wallet"], slp["chain"],

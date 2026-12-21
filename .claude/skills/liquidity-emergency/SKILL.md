@@ -156,7 +156,7 @@ This is so you can explain the plan. Never use it to change the plan.
   - Add `debt / target LTV − collateral` worth of wstETH.
   - Withdraw that wstETH from Aave or Spark. Use whichever one needs the smaller repay to stay
     at the target, and on a tie, the one left healthier. Never take it from one that is already at
-    HF below 1 (it can be liquidated): if neither can give it, escalate.
+    HF below 1 (it can be liquidated). If neither can give it, say "Repay first the position with the highest health factor: <name>" (same as the calculator) and escalate.
 - **Where the money comes from, in this order:**
   1. Stablecoins already idle in a ForDefi wallet. The same wallet and chain come first, because
      nothing has to move.

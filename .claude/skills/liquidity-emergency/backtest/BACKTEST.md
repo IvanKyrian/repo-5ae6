@@ -1,8 +1,8 @@
 # Liquidity Fund Emergency Top-up — backtest
 
-Built 2026-12-21 21:27 UTC by `python3 backtest/report.py`. **56 alerts, 56 OK**.
+Built 2026-12-21 21:44 UTC by `python3 backtest/report.py`. **58 alerts, 58 OK**.
 
-Time to compute one plan (the script, once the balances are in): average 0.04 s, slowest 0.05 s. In Claude.ai, reading the balances and writing the answer comes on top of that.
+Time to compute one plan (the script, once the balances are in): average 0.03 s, slowest 0.05 s. In Claude.ai, reading the balances and writing the answer comes on top of that.
 
 Click a test number to see the full answer.
 
@@ -13,33 +13,35 @@ The last alert margin_bot posted for each position. Where the last one needs no 
 | Test | Position | Alert date (UTC) | Level | Type | What the agent says | Money from | Time |
 |---|---|---|---|---|---|---|---|
 | [A1](#a1) | wstETH Levered Basis AAVE | 2026-12-21 19:01 | INFO | latest alert; live balances read 19:12 UTC | Repay 87,000 USDC on Aave v3 (Ethereum Core market) | 87,000 idle USDC in ForDefi 2 (no move needed) | 0.05 s |
-| [A2](#a2) | wstETH Levered Basis Spark | 2026-12-05 13:13 | WARNING | latest alert (none since) | Repay 79,000 of the USDS debt (pay with USDC) on SparkLend (Ethereum) | 79,000 idle USDC in ForDefi 1 | 0.04 s |
-| [A3](#a3) | wstETH Levered Basis Morpho Midnight | 2026-12-19 08:19 | INFO | latest alert | No action. Not an emergency. | — | 0.05 s |
+| [A2](#a2) | wstETH Levered Basis Spark | 2026-12-05 13:13 | WARNING | latest alert (none since) | Repay 79,000 of the USDS debt (pay with USDC) on SparkLend (Ethereum) | 79,000 idle USDC in ForDefi 1 | 0.03 s |
+| [A3](#a3) | wstETH Levered Basis Morpho Midnight | 2026-12-19 08:19 | INFO | latest alert | No action. Not an emergency. | — | 0.04 s |
 | [A4](#a4) | wstETH Levered Basis Morpho Midnight | 2026-12-15 08:38 | INFO | last alert that needed action | Add 106 wstETH (≈ $180,942) of collateral to Midnight | wstETH from wstETH Levered Basis Spark (no repay needed; it stays at HF ≈ 1.40 after the withdrawal) | 0.03 s |
-| [A5](#a5) | WBTC Levered Basis Morpho WLD | 2026-12-20 01:31 | INFO | latest alert | No action. Not an emergency. | — | 0.05 s |
-| [A6](#a6) | WBTC Levered Basis Morpho WLD | 2026-12-04 20:44 | WARNING | last alert that needed action | Repay 53,000 USDC.e on Morpho (World Chain) | 53,000 idle USDC in ForDefi 1 | 0.03 s |
-| [A7](#a7) | Hyperliquid margin | 2026-12-20 13:26 | INFO | latest alert | Deposit 31,000 USDC on Hyperliquid | 31,000 idle USDC in ForDefi Inflows | 0.05 s |
-| [A8](#a8) | Lighter margin | 2026-12-20 13:26 | INFO | latest alert | Deposit 9,000 USDC on Lighter | 9,000 idle USDC in ForDefi Inflows | 0.03 s |
-| [A9](#a9) | Binance margin | 2026-12-14 23:22 | WARNING | latest alert | Deposit 51,000 USDT on Binance | 51,000 idle USDT in ForDefi 1 (no move needed) | 0.05 s |
+| [A5](#a5) | WBTC Levered Basis Morpho WLD | 2026-12-20 01:31 | INFO | latest alert | No action. Not an emergency. | — | 0.04 s |
+| [A6](#a6) | WBTC Levered Basis Morpho WLD | 2026-12-04 20:44 | WARNING | last alert that needed action | Repay 53,000 USDC.e on Morpho (World Chain) | 53,000 idle USDC in ForDefi 1 | 0.04 s |
+| [A7](#a7) | Hyperliquid margin | 2026-12-20 13:26 | INFO | latest alert | Deposit 31,000 USDC on Hyperliquid | 31,000 idle USDC in ForDefi Inflows | 0.04 s |
+| [A8](#a8) | Lighter margin | 2026-12-20 13:26 | INFO | latest alert | Deposit 9,000 USDC on Lighter | 9,000 idle USDC in ForDefi Inflows | 0.04 s |
+| [A9](#a9) | Binance margin | 2026-12-14 23:22 | WARNING | latest alert | Deposit 51,000 USDT on Binance | 51,000 idle USDT in ForDefi 1 (no move needed) | 0.03 s |
 
 ## B. Older real alerts and simulated stress tests
 
-Older real alerts with the balances of their day, plus three simulated alerts for the hard cases: a big ETH drop on Midnight, a big Hyperliquid deposit that empties the cash and the positions to source cash from, and a position the agent does not know (it must escalate).
+Older real alerts with the balances of their day, plus simulated alerts for the hard cases: a big ETH drop on Midnight, a big Hyperliquid deposit that empties the cash and the positions to source cash from, a position the agent does not know (it must escalate), an ETH crash where AAVE and Spark are both below HF 1 (neither can give wstETH to Midnight), and Spark below HF 1 (it must take the wstETH from AAVE).
 
 | Test | Position | Alert date (UTC) | Level | Type | What the agent says | Money from | Time |
 |---|---|---|---|---|---|---|---|
-| [B1](#b1) | wstETH Levered Basis AAVE | 2026-12-21 | INFO | real alert | Repay 77,000 USDC on Aave v3 (Ethereum Core market) | 77,000 idle USDC in ForDefi 2 (no move needed) | 0.04 s |
+| [B1](#b1) | wstETH Levered Basis AAVE | 2026-12-21 | INFO | real alert | Repay 77,000 USDC on Aave v3 (Ethereum Core market) | 77,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
 | [B2](#b2) | wstETH Levered Basis Spark | 2026-09-24 | INFO | real alert | No action. | — | 0.03 s |
-| [B3](#b3) | wstETH Levered Basis Spark | 2026-09-23 | INFO | real alert | Repay 92,000 of the USDS debt (pay with USDC) on SparkLend (Ethereum) | 92,000 idle USDC in ForDefi 3 | 0.04 s |
+| [B3](#b3) | wstETH Levered Basis Spark | 2026-09-23 | INFO | real alert | Repay 92,000 of the USDS debt (pay with USDC) on SparkLend (Ethereum) | 92,000 idle USDC in ForDefi 3 | 0.03 s |
 | [B4](#b4) | wstETH Levered Basis Morpho Midnight | 2026-12-15 | INFO | real alert | Add 106 wstETH (≈ $180,942) of collateral to Midnight | wstETH from wstETH Levered Basis Spark (no repay needed; it stays at HF ≈ 1.40 after the withdrawal) | 0.03 s |
 | [B5](#b5) | WBTC Levered Basis Morpho WLD | 2026-12-04 | WARNING | real alert | Repay 53,000 USDC.e on Morpho (World Chain) | 53,000 idle USDC in ForDefi 1 | 0.04 s |
 | [B6](#b6) | Hyperliquid margin | 2026-09-01 | INFO | real alert | Deposit 302,000 USDC on Hyperliquid | 302,000 idle USDC in ForDefi 1 | 0.03 s |
-| [B7](#b7) | Binance margin | 2026-12-07 | INFO | real alert | No action. | — | 0.04 s |
+| [B7](#b7) | Binance margin | 2026-12-07 | INFO | real alert | No action. | — | 0.03 s |
 | [B8](#b8) | Binance margin | 2026-10-01 | WARNING | real alert | Deposit 139,000 USDC on Binance | 139,000 idle USDC in ForDefi 1 (no move needed) | 0.03 s |
-| [B9](#b9) | Lighter margin | 2026-08-30 | INFO | real alert | Deposit 14,000 USDC on Lighter | 14,000 idle USDC in ForDefi 1 (no move needed) | 0.04 s |
+| [B9](#b9) | Lighter margin | 2026-08-30 | INFO | real alert | Deposit 14,000 USDC on Lighter | 14,000 idle USDC in ForDefi 1 (no move needed) | 0.03 s |
 | [B10](#b10) | wstETH Levered Basis Morpho Midnight | 2026-12-21 | WARNING | simulated | Add 249 wstETH (≈ $406,119) of collateral to Midnight | wstETH from wstETH Levered Basis Spark (repay 329,000 USDC there first; it stays at HF ≈ 1.25 after the withdrawal); USDC for that repay: 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 75,000 from Aerie x Plume USDC Core (ForDefi 2) | 0.03 s |
-| [B11](#b11) | Hyperliquid margin | 2026-12-21 | CRITICAL | simulated | Deposit 3,500,000 USDC on Hyperliquid | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 1,001,058 from Morpho Lend Re7 VVV Vault (ForDefi 1) + 1,961,595 from Morpho Lend Re7 VVV Vault (ForDefi Inflows) + 284,000 from Aerie x Plume USDC Core (ForDefi 2) | 0.04 s |
+| [B11](#b11) | Hyperliquid margin | 2026-12-21 | CRITICAL | simulated | Deposit 3,500,000 USDC on Hyperliquid | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 1,001,058 from Morpho Lend Re7 VVV Vault (ForDefi 1) + 1,961,595 from Morpho Lend Re7 VVV Vault (ForDefi Inflows) + 284,000 from Aerie x Plume USDC Core (ForDefi 2) | 0.03 s |
 | [B12](#b12) | — (not covered) | 2026-12-21 | WARNING | simulated | ⚠️ This position is not in the runbook (protocol/wallet not recognised). Do not improvise: call Royce / Ivan. | — | 0.03 s |
+| [B13](#b13) | wstETH Levered Basis Morpho Midnight | 2026-12-21 | CRITICAL | simulated | Add 1082 wstETH (≈ $1,406,600) of collateral to Midnight | Neither AAVE nor Spark can give 1082 wstETH (wstETH Levered Basis AAVE is at HF 0.86, it can be liquidated; wstETH Levered Basis Spark is at HF 0.95, it can be liquidated). Repay first the position with the highest health factor: wstETH Levered Basis Spark (HF 0.95); paste its alert here for the steps. Call Royce / Ivan. | 0.03 s |
+| [B14](#b14) | wstETH Levered Basis Morpho Midnight | 2026-12-21 | WARNING | simulated | Add 249 wstETH (≈ $406,119) of collateral to Midnight | wstETH from wstETH Levered Basis AAVE (repay 760,000 USDC there first; it stays at HF ≈ 1.25 after the withdrawal); USDC for that repay: 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 506,000 from Aerie x Plume USDC Core (ForDefi 2) | 0.03 s |
 
 ## C. Every alert format the bot has sent
 
@@ -49,32 +51,32 @@ Every different way margin_bot has written an alert, run against the 2026-12-21 
 |---|---|---|---|---|---|---|---|
 | [C1](#c1) | wstETH Levered Basis AAVE | 2026-12-09 | INFO | alert format | No action. Not an emergency. ✅ | — | 0.04 s |
 | [C2](#c2) | wstETH Levered Basis AAVE | 2026-12-21 | INFO | alert format | Repay 76,000 USDC on Aave v3 (Ethereum Core market) ✅ | 76,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
-| [C3](#c3) | wstETH Levered Basis AAVE | 2026-12-21 | INFO | alert format | No action. ✅ | — | 0.04 s |
-| [C4](#c4) | Binance margin | 2026-03-31 | INFO | alert format | No action. ✅ | — | 0.04 s |
+| [C3](#c3) | wstETH Levered Basis AAVE | 2026-12-21 | INFO | alert format | No action. ✅ | — | 0.03 s |
+| [C4](#c4) | Binance margin | 2026-03-31 | INFO | alert format | No action. ✅ | — | 0.03 s |
 | [C5](#c5) | Binance margin | 2026-06-22 | INFO | alert format | Deposit 145,000 USDC on Binance ✅ | 145,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
-| [C6](#c6) | Binance margin | 2026-10-01 | WARNING | alert format | Deposit 139,000 USDC on Binance ✅ | 139,000 idle USDC in ForDefi 2 (no move needed) | 0.04 s |
-| [C7](#c7) | Binance margin | 2026-12-14 | WARNING | alert format | Deposit 51,000 USDC on Binance ✅ | 51,000 idle USDC in ForDefi 2 (no move needed) | 0.04 s |
+| [C6](#c6) | Binance margin | 2026-10-01 | WARNING | alert format | Deposit 139,000 USDC on Binance ✅ | 139,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
+| [C7](#c7) | Binance margin | 2026-12-14 | WARNING | alert format | Deposit 51,000 USDC on Binance ✅ | 51,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
 | [C8](#c8) | Binance margin | 2026-12-14 | WARNING | alert format | Deposit 56,000 USDC on Binance ✅ | 56,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
 | [C9](#c9) | — (not covered) | 2026-04-14 | INFO | alert format | ⚠️ This Hyperliquid account (“BOT Wallet”) is not the Liquidity Fund account in this runbook. Do not improvise: call Royce / Ivan. ✅ | — | 0.03 s |
-| [C10](#c10) | Hyperliquid margin | 2026-07-31 | WARNING | alert format | Deposit 34,000 USDC on Hyperliquid into the isolated margin of xyz:CRCL ✅ | 34,000 idle USDC in ForDefi 2 | 0.04 s |
+| [C10](#c10) | Hyperliquid margin | 2026-07-31 | WARNING | alert format | Deposit 34,000 USDC on Hyperliquid into the isolated margin of xyz:CRCL ✅ | 34,000 idle USDC in ForDefi 2 | 0.03 s |
 | [C11](#c11) | Hyperliquid margin | 2026-08-05 | WARNING | alert format | Deposit 44,000 USDC on Hyperliquid into the isolated margin of xyz:CRCL ✅ | 44,000 idle USDC in ForDefi 2 | 0.03 s |
-| [C12](#c12) | — (not covered) | 2026-08-19 | WARNING | alert format | ⚠️ This Hyperliquid account (“Liquidity Fund (BOT Wallet)”) is not the Liquidity Fund account in this runbook. Do not improvise: call Royce / Ivan. ✅ | — | 0.04 s |
+| [C12](#c12) | — (not covered) | 2026-08-19 | WARNING | alert format | ⚠️ This Hyperliquid account (“Liquidity Fund (BOT Wallet)”) is not the Liquidity Fund account in this runbook. Do not improvise: call Royce / Ivan. ✅ | — | 0.03 s |
 | [C13](#c13) | Hyperliquid margin | 2026-08-19 | INFO | alert format | Deposit 2,000 USDC on Hyperliquid into the isolated margin of xyz:CRCL ✅ | 2,000 idle USDC in ForDefi 2 | 0.03 s |
 | [C14](#c14) | Hyperliquid margin | 2026-09-01 | INFO | alert format | Deposit 302,000 USDC on Hyperliquid ✅ | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 48,000 from Morpho Lend Re7 VVV Vault (ForDefi 1) | 0.03 s |
 | [C15](#c15) | Hyperliquid margin | 2026-12-19 | INFO | alert format | Deposit 617,000 USDC on Hyperliquid ✅ | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 363,000 from Morpho Lend Re7 VVV Vault (ForDefi 1) | 0.03 s |
 | [C16](#c16) | Hyperliquid margin | 2026-12-20 | INFO | alert format | Deposit 31,000 USDC on Hyperliquid ✅ | 31,000 idle USDC in ForDefi 2 | 0.03 s |
-| [C17](#c17) | Lighter margin | 2026-08-30 | INFO | alert format | Deposit 14,000 USDC on Lighter ✅ | 14,000 idle USDC in ForDefi 2 | 0.04 s |
+| [C17](#c17) | Lighter margin | 2026-08-30 | INFO | alert format | Deposit 14,000 USDC on Lighter ✅ | 14,000 idle USDC in ForDefi 2 | 0.03 s |
 | [C18](#c18) | Lighter margin | 2026-12-19 | INFO | alert format | Deposit 215,000 USDC on Lighter ✅ | 200,000 idle USDC in ForDefi 2 + 15,000 idle USDC in ForDefi Inflows | 0.03 s |
-| [C19](#c19) | Lighter margin | 2026-12-19 | WARNING | alert format | Deposit 371,000 USDC on Lighter ✅ | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 117,000 from Morpho Lend Re7 VVV Vault (ForDefi 1) | 0.04 s |
+| [C19](#c19) | Lighter margin | 2026-12-19 | WARNING | alert format | Deposit 371,000 USDC on Lighter ✅ | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 117,000 from Morpho Lend Re7 VVV Vault (ForDefi 1) | 0.03 s |
 | [C20](#c20) | wstETH Levered Basis Morpho Midnight | 2026-12-05 | CRITICAL | alert format | Add 396 wstETH (≈ $627,660) of collateral to Midnight ✅ | wstETH from wstETH Levered Basis Spark (repay 514,000 USDC there first; it stays at HF ≈ 1.25 after the withdrawal); USDC for that repay: 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 260,000 from Aerie x Plume USDC Core (ForDefi 2) | 0.03 s |
 | [C21](#c21) | wstETH Levered Basis Morpho Midnight | 2026-12-09 | INFO | alert format | No action. Not an emergency. ✅ | — | 0.03 s |
 | [C22](#c22) | wstETH Levered Basis Morpho Midnight | 2026-12-15 | INFO | alert format | Add 106 wstETH (≈ $180,942) of collateral to Midnight ✅ | wstETH from wstETH Levered Basis Spark (repay 118,000 USDC there first; it stays at HF ≈ 1.25 after the withdrawal); USDC for that repay: 118,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
 | [C23](#c23) | wstETH Levered Basis Morpho Midnight | 2026-12-19 | INFO | alert format | No action. Not an emergency. ✅ | — | 0.03 s |
 | [C24](#c24) | — (not covered) | — | INFO | alert format | ⚠️ This alert is for another fund (not the Liquidity Fund). This runbook does not cover it. ✅ | — | 0.03 s |
-| [C25](#c25) | — (not covered) | — | INFO | alert format | ⚠️ This is not a top-up alert (no health factor and no amount to send). Nothing to do with it here: paste the margin_bot alert from #bf_bot_alerts. ✅ | — | 0.04 s |
+| [C25](#c25) | — (not covered) | — | INFO | alert format | ⚠️ This is not a top-up alert (no health factor and no amount to send). Nothing to do with it here: paste the margin_bot alert from #bf_bot_alerts. ✅ | — | 0.03 s |
 | [C26](#c26) | — (not covered) | — | INFO | alert format | ⚠️ This alert is for another fund (not the Liquidity Fund). This runbook does not cover it. ✅ | — | 0.03 s |
 | [C27](#c27) | — (not covered) | — | — | alert format | ⚠️ This is not a top-up alert (no health factor and no amount to send). Nothing to do with it here: paste the margin_bot alert from #bf_bot_alerts. ✅ | — | 0.03 s |
-| [C28](#c28) | — (not covered) | — | WARNING | alert format | ⚠️ This position is not in the runbook (protocol/wallet not recognised). Do not improvise: call Royce / Ivan. ✅ | — | 0.03 s |
+| [C28](#c28) | — (not covered) | — | WARNING | alert format | ⚠️ This position is not in the runbook (protocol/wallet not recognised). Do not improvise: call Royce / Ivan. ✅ | — | 0.04 s |
 | [C29](#c29) | wstETH Levered Basis Spark | 2026-09-10 | WARNING | alert format | Repay 136,000 of the USDS debt (pay with USDC) on SparkLend (Ethereum) ✅ | 136,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
 | [C30](#c30) | wstETH Levered Basis Spark | 2026-09-10 | WARNING | alert format | No action. ✅ | — | 0.03 s |
 | [C31](#c31) | wstETH Levered Basis Spark | 2026-09-23 | INFO | alert format | Repay 92,000 of the USDS debt (pay with USDC) on SparkLend (Ethereum) ✅ | 92,000 idle USDC in ForDefi 2 (no move needed) | 0.03 s |
@@ -145,7 +147,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -166,7 +168,7 @@ Supply ~$116,328 collateral to restore HF &gt;= 1.25
 Collateral $2,238,314 | Debt $1,582,319 | LTV 83.00% (liq threshold 84.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-05 00:00 UTC; exchanges: no data; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-05 00:00 UTC; exchanges: no data; computed in 0.03 s):
 
 #### 🟠 Act now — wstETH Levered Basis Spark
 _SparkLend (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
@@ -212,7 +214,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-05 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -231,7 +233,7 @@ Excess collateral: withdraw ~$1,255,481 to return to target HF 1.25
 Collateral $6,594,749 | Debt $3,673,417 | LTV 55.70% (liq threshold 86.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.05 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.04 s):
 
 #### ✅ No action — wstETH Levered Basis Morpho Midnight
 _Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
@@ -242,7 +244,7 @@ _Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 The bot says ~$1,255,481 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://markets.morpho.org/portfolio
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -302,7 +304,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -321,7 +323,7 @@ Excess collateral: withdraw ~$250,142 to return to target HF 1.25
 Collateral $1,269,179 | Debt $701,098 | LTV 55.24% (liq threshold 86.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.05 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.04 s):
 
 #### ✅ No action — WBTC Levered Basis Morpho WLD
 _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
@@ -332,7 +334,7 @@ _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
 
 The bot says ~$250,142 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://app.morpho.org/world-chain/variable/0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69/usdc-wbtc#market
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -353,7 +355,7 @@ Supply ~$76,276 collateral to restore HF &gt;= 1.25
 Collateral $1,305,721 | Debt $950,814 | LTV 72.82% (liq threshold 86.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no data; computed in 0.03 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no data; computed in 0.04 s):
 
 #### 🟠 Act now — WBTC Levered Basis Morpho WLD
 _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
@@ -399,7 +401,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -415,7 +417,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [INFO] [Hyperliquid] [Liquidity Fund (ForDefi Backup Wallet)] Margin ratio 20.79%. Send 31,000 USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.05 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.04 s):
 
 #### 🟡 Act — Hyperliquid margin
 _Hyperliquid · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -459,7 +461,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -475,7 +477,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [INFO] [Lighter] [Liquidity Fund (ForDefi Backup Wallet)] Margin ratio 11.97%. Send 9,000 USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.03 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data; computed in 0.04 s):
 
 #### 🟡 Act — Lighter margin
 _Lighter · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -518,7 +520,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -534,7 +536,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [WARNING] [Binance] [Liquidity Fund] Margin ratio 15.34%. Send 51,000 USDT/USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-14 00:00 UTC; exchanges: no data; computed in 0.05 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-14 00:00 UTC; exchanges: no data; computed in 0.03 s):
 
 #### 🟠 Act now — Binance margin
 _Binance · Liquidity Fund · any ForDefi wallet_
@@ -572,7 +574,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-14 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -595,7 +597,7 @@ Supply ~$116,329 collateral to restore HF &gt;= 1.25
 Collateral $5,282,415 | Debt $3,541,576 | LTV 79.00% (liq threshold 82.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z; computed in 0.03 s):
 
 #### 🟡 Act — wstETH Levered Basis AAVE
 _Aave v3 (Ethereum Core market) · Ethereum · ForDefi 2 (0x95e1…9568)_
@@ -637,7 +639,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -668,7 +670,7 @@ _SparkLend (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 **Target:** HF 1.25 (20% from liquidation) = LTV 67.2% (liquidation threshold 84%)
 
 ✅ **No action.** Only $948 away from HF 1.25 — not worth moving money. If the next alert is worse, paste it here.
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -688,7 +690,7 @@ Supply ~$136,492 collateral to restore HF &gt;= 1.25
 Collateral $10,486,762 | Debt $7,138,827 | LTV 83.00% (liq threshold 84.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-09-23 00:00 UTC; exchanges: no data; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-09-23 00:00 UTC; exchanges: no data; computed in 0.03 s):
 
 #### 🟡 Act — wstETH Levered Basis Spark
 _SparkLend (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
@@ -730,7 +732,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-23 00:00 UTC; exchanges: no 
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi 3**: `0x3279b8bdc7e345872a98ac2ae3780f692c930b4d` → https://debank.com/profile/0x3279b8bdc7e345872a98ac2ae3780f692c930b4d
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -790,7 +792,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -857,7 +859,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -909,7 +911,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-01 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -925,7 +927,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [INFO] [Binance] [Liquidity Fund] Margin ratio: 12.44% Send 0 USDT/USDC to your Binance account now!
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no data; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no data; computed in 0.03 s):
 
 #### ✅ No action — Binance margin
 _Binance · Liquidity Fund · any ForDefi wallet_
@@ -933,7 +935,7 @@ _Binance · Liquidity Fund · any ForDefi wallet_
 > [INFO] [Binance] [Liquidity Fund] Margin ratio: 12.44% Send 0 USDT/USDC to your Binance account now!
 
 ✅ **No action.** The bot is not asking for money (send 0). Keep watching the channel.
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -984,7 +986,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1000,7 +1002,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [INFO] [Lighter] [Liquidity Fund (ForDefi)] Margin ratio 44.05%. Send 14,000 USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no data; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no data; computed in 0.03 s):
 
 #### 🟡 Act — Lighter margin
 _Lighter · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -1035,7 +1037,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no 
 ###### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1127,7 +1129,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1143,7 +1145,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [CRITICAL] [Hyperliquid] [Liquidity Fund (ForDefi)] Margin ratio 71.20%. Send 3,500,000 USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z; computed in 0.03 s):
 
 #### 🔴 ACT NOW — Hyperliquid margin
 _Hyperliquid · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -1227,7 +1229,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1251,6 +1253,132 @@ Collateral $13,649,452 | Debt $12,604,242 | LTV 92.34% (liq threshold 95.00%)
 #### ⚠️ This position is not in the runbook (protocol/wallet not recognised). Do not improvise: call Royce / Ivan.
 
 > [WARNING] [Aave v3 Mainnet] [Ethereum Mainnet] [0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352] ForDefi Class AB: Liquidity Fund
+
+
+
+
+---
+
+<a id="b13"></a>
+### B13 · wstETH Levered Basis Morpho Midnight · 2026-12-21 · simulated
+
+**Alert as posted in #bf_bot_alerts:**
+
+```
+[CRITICAL] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+Health factor 0.920 (alert &lt; 1.1765)
+Distance to liquidation: -8.6% collateral price drop
+Liquidation price: wstETH $1,412 (now $1,300, +8.6%)
+Supply ~$1,406,580 collateral to restore HF &gt;= 1.25
+Collateral $3,930,102 | Debt $3,671,637 | LTV 93.42% (liq threshold 86.00%)
+```
+
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z; computed in 0.03 s):
+
+#### 🔴 ACT NOW — wstETH Levered Basis Morpho Midnight
+_Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
+
+> [CRITICAL] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+
+**Now:** HF 0.920 · -8.7% from liquidation · collateral $3,930,102 · debt $3,671,637 · wstETH $1,300  
+**Target:** HF 1.25 (20% from liquidation) = LTV 68.8% (liquidation threshold 86%)
+
+##### ➡️ Add **1082 wstETH** (≈ $1,406,600) of collateral to Midnight
+**Do not buy ETH**: move wstETH out of Aave or Spark.
+
+⚠️ Neither AAVE nor Spark can give 1082 wstETH (wstETH Levered Basis AAVE is at HF 0.86, it can be liquidated; wstETH Levered Basis Spark is at HF 0.95, it can be liquidated). Repay first the position with the highest health factor: wstETH Levered Basis Spark (HF 0.95); paste its alert here for the steps. Call Royce / Ivan.
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
+
+
+
+
+---
+
+<a id="b14"></a>
+### B14 · wstETH Levered Basis Morpho Midnight · 2026-12-21 · simulated
+
+**Alert as posted in #bf_bot_alerts:**
+
+```
+[WARNING] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+Health factor 1.155 (alert &lt; 1.1765)
+Distance to liquidation: 13.4% collateral price drop
+Liquidation price: wstETH $1,412 (now $1,631, -13.4%)
+Supply ~$405,916 collateral to restore HF &gt;= 1.25
+Collateral $4,930,767 | Debt $3,671,637 | LTV 74.46% (liq threshold 86.00%)
+```
+
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z (simulated: Spark debt raised to $1,700,000 so it is below HF 1); computed in 0.03 s):
+
+#### 🟠 Act now — wstETH Levered Basis Morpho Midnight
+_Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
+
+> [WARNING] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+
+**Now:** HF 1.155 · 13.4% from liquidation · collateral $4,930,767 · debt $3,671,637 · wstETH $1,631  
+**Target:** HF 1.25 (20% from liquidation) = LTV 68.8% (liquidation threshold 86%)
+
+##### ➡️ Add **249 wstETH** (≈ $406,119) of collateral to Midnight
+**Do not buy ETH**: move wstETH out of Aave or Spark.
+
+**Take it from wstETH Levered Basis AAVE**: repay 760,000 USDC there first; it stays at HF ≈ 1.25 after the withdrawal.
+
+**Money from:** 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 506,000 from Aerie x Plume USDC Core (ForDefi 2)
+
+_Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z (simulated: Spark debt raised to $1,700,000 so it is below HF 1). If a step fails because the money is not there, use the next line in **Backups**._
+
+###### Step 1 — Get 760,000 USDC to ForDefi 2 (0x95e1…9568) on Ethereum
+**1.1 Use the 200,000 USDC already in ForDefi 2 (0x95e1…9568) on Ethereum — nothing to move**
+   - Check the balance: https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
+
+**1.2 Take 54,249 idle USDC from ForDefi Inflows (0x3613…2734) on Ethereum**
+   - Check the balance: https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
+
+**1.3 Move 54,249 USDC from ForDefi Inflows (0x3613…2734) to ForDefi 2 (0x95e1…9568)**
+   - Open https://app.fordefi.com → wallet **ForDefi Inflows (0x3613…2734)**
+   - **Send** 54,249 USDC on **Ethereum** to **ForDefi 2** `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → sign
+
+**1.4 Withdraw 506,000 USDC from Aerie x Plume USDC Core**
+   - Open https://app.plume.org/lend/aerie
+   - Connect **ForDefi 2 (0x95e1…9568)** with the ForDefi extension (Ethereum)
+   - **Withdraw** → **506,000 USDC** → sign in ForDefi
+
+###### Step 2 — Repay 760,000 on Aave v3 (Ethereum Core market) (so it stays at HF 1.25 after the withdrawal)
+**2.1 Repay 760,000**
+   - Open https://app.aave.com/?marketName=proto_mainnet_v3
+   - Connect **ForDefi 2 (0x95e1…9568)** with the ForDefi extension (Ethereum)
+   - Under **Your borrows** → USDC → **Repay**
+   - Amount **760,000 USDC** → Repay → sign in ForDefi
+
+###### Step 3 — Withdraw 249 wstETH from Aave v3 (Ethereum Core market)
+**3.1 Withdraw 249 wstETH**
+   - Open https://app.aave.com/?marketName=proto_mainnet_v3
+   - Connect **ForDefi 2 (0x95e1…9568)** with the ForDefi extension (Ethereum)
+   - Under **Your supplies** → wstETH → **Withdraw**
+   - Amount **249 wstETH** → Withdraw → sign in ForDefi
+
+###### Step 4 — Add it to Midnight
+**4.1 Supply 249 wstETH**
+   - Open https://markets.morpho.org/portfolio
+   - Connect **ForDefi 2 (0x95e1…9568)** with the ForDefi extension (Ethereum)
+   - Open the **wstETH/USDC** position (maturity 2026-12-25 15:00 UTC)
+   - **Supply** collateral → **249 wstETH** → sign in ForDefi
+
+###### Step 5 — Check
+- https://markets.morpho.org/portfolio → Midnight health factor **≥ 1.25**
+- https://app.aave.com/?marketName=proto_mainnet_v3 → wstETH Levered Basis AAVE health factor **≥ 1.25**
+
+###### Backups (only if a step above fails, in this order)
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi Inflows (0x3613…2734), Base): up to **1,961,595** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi 1 (0xBa5d…a352), Base): up to **1,001,058** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw free margin from Lighter (ForDefi 1 (0xBa5d…a352)): up to **517,957** → https://app.lighter.xyz/portfolio
+- Withdraw free margin from Hyperliquid (ForDefi 1 (0xBa5d…a352)): up to **1,132,791** → https://app.hyperliquid.xyz/portfolio
+
+###### Wallets
+- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
+- **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
+
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1282,7 +1410,7 @@ _Aave v3 (Ethereum Core market) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 The bot says ~$915,681 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://app.aave.com/?marketName=proto_mainnet_v3
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1345,7 +1473,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1366,7 +1494,7 @@ Supply ~$0 collateral to restore HF &gt;= 1.25
 Collateral $5,424,728 | Debt $3,541,771 | LTV 79.00% (liq threshold 82.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### ✅ No action — wstETH Levered Basis AAVE
 _Aave v3 (Ethereum Core market) · Ethereum · ForDefi 2 (0x95e1…9568)_
@@ -1377,7 +1505,7 @@ _Aave v3 (Ethereum Core market) · Ethereum · ForDefi 2 (0x95e1…9568)_
 **Target:** HF 1.25 (20% from liquidation) = LTV 65.6% (liquidation threshold 82%)
 
 ✅ **No action.** HF is already at or above 1.25. Keep watching the channel.
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1393,7 +1521,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [INFO] [Binance] [Liquidity Fund] [SOLUSDC] market price: 82.5, liquidation price: 72.19]. Please send 0 USDT/USDC to your Binance account immediately!
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### ✅ No action — Binance margin
 _Binance · Liquidity Fund · any ForDefi wallet_
@@ -1401,7 +1529,7 @@ _Binance · Liquidity Fund · any ForDefi wallet_
 > [INFO] [Binance] [Liquidity Fund] [SOLUSDC] market price: 82.5, liquidation price: 72.19]. Please send 0 USDT/USDC to your Binance account immediately!
 
 ✅ **No action.** The bot is not asking for money (send 0). Keep watching the channel.
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1455,7 +1583,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1471,7 +1599,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [WARNING] [Binance] [Liquidity Fund] Margin ratio: 30.87% Send 138,025.64 USDT/USDC to your Binance account now!
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### 🟠 Act now — Binance margin
 _Binance · Liquidity Fund · any ForDefi wallet_
@@ -1509,7 +1637,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1525,7 +1653,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [WARNING] [Binance] [Liquidity Fund] Margin ratio 15.34%. Send 51,000 USDT/USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### 🟠 Act now — Binance margin
 _Binance · Liquidity Fund · any ForDefi wallet_
@@ -1563,7 +1691,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1617,7 +1745,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1653,7 +1781,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [WARNING] [Hyperliquid] [Liquidity Fund (ForDefi Wallet)] [xyz:CRCL] market price: 62.05, liquidation price: 68.84]. Please send 3.4E+4 USDC into the isolated margin for xyz:CRCL — please allocate it to your Hyperliquid account immediately!
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### 🟠 Act now — Hyperliquid margin
 _Hyperliquid · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -1703,7 +1831,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1769,7 +1897,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1785,7 +1913,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [WARNING] [Hyperliquid] [Liquidity Fund (BOT Wallet)] [xyz:MRVL] market price: 246.45, liquidation price: 273.39]. Please send 58,000 USDC into the isolated margin for xyz:MRVL — please allocate it to your Hyperliquid account immediately!
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### ⚠️ This Hyperliquid account (“Liquidity Fund (BOT Wallet)”) is not the Liquidity Fund account in this runbook. Do not improvise: call Royce / Ivan.
 
@@ -1855,7 +1983,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -1935,7 +2063,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2015,7 +2143,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2076,7 +2204,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2092,7 +2220,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [INFO] [Lighter] [Liquidity Fund (ForDefi)] Margin ratio 44.05%. Send 14,000 USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### 🟡 Act — Lighter margin
 _Lighter · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -2136,7 +2264,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2203,7 +2331,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2219,7 +2347,7 @@ _liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take ws
 [WARNING] [Lighter] [Liquidity Fund (ForDefi Backup Wallet)] Margin ratio 16.64%. Send 371,000 USDC.
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### 🟠 Act now — Lighter margin
 _Lighter · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
@@ -2280,7 +2408,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2372,7 +2500,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2402,7 +2530,7 @@ _Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 The bot says ~$1,249,611 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://markets.morpho.org/portfolio
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2483,7 +2611,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2513,7 +2641,7 @@ _Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 The bot says ~$1,255,481 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://markets.morpho.org/portfolio
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2552,7 +2680,7 @@ Collateral $479,881 | Debt $287,143 | LTV 81.00% (liq threshold 85.00%)
 [INFO] [CURVE] [Ethereum Mainnet] *[yCRV/CRV]* Current price: *0.5659*, price change: :red_circle: *-1.511%* since: 4 minute(s), 54 second(s)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
 
 #### ⚠️ This is not a top-up alert (no health factor and no amount to send). Nothing to do with it here: paste the margin_bot alert from #bf_bot_alerts.
 
@@ -2620,7 +2748,7 @@ Distance to liquidation: 2.8% collateral price drop
 Collateral $13,649,452 | Debt $12,604,242 | LTV 92.34% (liq threshold 95.00%)
 ```
 
-**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.03 s):
+**What the agent replies** (balances: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T18:01:03Z; computed in 0.04 s):
 
 #### ⚠️ This position is not in the runbook (protocol/wallet not recognised). Do not improvise: call Royce / Ivan.
 
@@ -2686,7 +2814,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2717,7 +2845,7 @@ _SparkLend (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 **Target:** HF 1.25 (20% from liquidation) = LTV 67.2% (liquidation threshold 84%)
 
 ✅ **No action.** Only $3 away from HF 1.25 — not worth moving money. If the next alert is worse, paste it here.
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2779,7 +2907,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ###### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2849,7 +2977,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2881,7 +3009,7 @@ _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
 **Target:** HF 1.25 (20% from liquidation) = LTV 68.8% (liquidation threshold 86%)
 
 ✅ **No action.** HF is already at or above 1.25. Keep watching the channel.
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2951,7 +3079,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 
@@ -2981,7 +3109,7 @@ _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
 
 The bot says ~$250,142 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://app.morpho.org/world-chain/variable/0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69/usdc-wbtc#market
-_liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)_
+_liquidity-emergency v3.2 (updated 2026-12-21 21:44 UTC: Midnight: if neither AAVE nor Spark can give wstETH, say repay first the one with the highest HF; no-debt source shown as no debt; 2 new backtests)_
 
 
 

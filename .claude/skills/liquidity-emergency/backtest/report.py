@@ -44,10 +44,13 @@ def summary(t):
            or re.search(r"^# (⚠️.*)$", t, re.M))
     cash = re.search(r"^\*\*Money from:\*\* (.*)$", t, re.M)
     weth = re.search(r"^\*\*Take it from ([^*]+)\*\*: (.*)$", t, re.M)  # Midnight: wstETH from Spark/Aave
+    neither = re.search(r"^⚠️ (Neither .*)$", t, re.M)  # Midnight: no source can give the wstETH
     a = act.group(1).replace("**", "").replace("|", "/") if act else ""
     parts = []
     if weth:
         parts.append(f"wstETH from {weth.group(1)} ({weth.group(2).rstrip('.')})")
+    if neither:
+        parts.append(neither.group(1))
     if cash:
         parts.append(("USDC for that repay: " if weth else "") + cash.group(1))
     m = "; ".join(parts).replace("**", "").replace("|", "/") or "—"
@@ -73,7 +76,9 @@ for line in open(os.path.join(HERE, "latest", "map.tsv")):
 for a in sorted(glob.glob(os.path.join(HERE, "alerts", "*.txt")), key=lambda f: (os.path.basename(f).startswith("S"), f)):
     n = os.path.basename(a)[:-4]
     d = re.findall(r"20\d\d-\d\d-\d\d", n)[-1]
-    st = os.path.join(HERE, "states", f"state_{d}.json")
+    st = os.path.join(HERE, "states", f"state_{n}.json")  # a simulated alert can bring its own balances
+    if not os.path.exists(st):
+        st = os.path.join(HERE, "states", f"state_{d}.json")
     if not os.path.exists(st):
         st = os.path.join(HERE, "states", "state_2026-10-01.json")
     note = "simulated" if n.startswith("S") else "real alert"
@@ -109,9 +114,10 @@ titles = {
           "The last alert margin_bot posted for each position. Where the last one needs no action, the last one that did "
           "need action is shown too. Balances of that day (PMS snapshot 00:00 UTC; the AAVE one uses live balances)."),
     "B": ("B. Older real alerts and simulated stress tests",
-          "Older real alerts with the balances of their day, plus three simulated alerts for the hard cases: "
+          "Older real alerts with the balances of their day, plus simulated alerts for the hard cases: "
           "a big ETH drop on Midnight, a big Hyperliquid deposit that empties the cash and the positions to source cash "
-          "from, and a position the agent does not know (it must escalate)."),
+          "from, a position the agent does not know (it must escalate), an ETH crash where AAVE and Spark are both "
+          "below HF 1 (neither can give wstETH to Midnight), and Spark below HF 1 (it must take the wstETH from AAVE)."),
     "C": ("C. Every alert format the bot has sent",
           "Every different way margin_bot has written an alert, run against the 2026-12-21 18:00 UTC balances. "
           "✅ means the agent gave the expected kind of answer (a plan, No action, or escalate)."),
