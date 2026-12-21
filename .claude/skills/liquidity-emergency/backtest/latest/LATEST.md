@@ -74,7 +74,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ##### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -138,7 +138,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-05 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -165,7 +165,7 @@ _Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)
 
 The bot says ~$1,255,481 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://markets.morpho.org/portfolio
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -222,7 +222,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 ##### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -249,7 +249,7 @@ _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
 
 The bot says ~$250,142 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://app.morpho.org/world-chain/variable/0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69/usdc-wbtc#market
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -313,7 +313,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 ##### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -370,7 +370,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -426,7 +426,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 
 
 ---
@@ -477,5 +477,5 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-14 00:00 UTC; exchanges: no 
 ##### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)_
 

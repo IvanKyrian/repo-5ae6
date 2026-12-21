@@ -1,5 +1,5 @@
 {
-  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 19:23 UTC: v3.2: positions and money sources can be added by message)",
+  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 19:27 UTC: positions and money sources can be added by message)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,
@@ -357,8 +357,51 @@
   ],
   "changelog": [
     {
-      "when": "2026-12-21 19:23 UTC",
-      "what": "v3.2: positions and money sources can be added by message"
+      "when": "2026-12-21 19:27 UTC",
+      "what": "positions and money sources can be added by message"
     }
-  ]
+  ],
+  "step_templates": {
+    "_comment": "Click-by-click texts per protocol, to copy into a new entry. Change the chain name in brackets.",
+    "aave_repay": [
+      "Open {link}",
+      "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+      "Under **Your borrows** → USDC → **Repay**",
+      "Amount **{amount} USDC** → Repay → sign in ForDefi"
+    ],
+    "aave_withdraw": [
+      "Open {link}",
+      "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+      "Under **Your supplies** → wstETH → **Withdraw**",
+      "Amount **{amount} wstETH** → Withdraw → sign in ForDefi"
+    ],
+    "aave_borrow": [
+      "Open {link}",
+      "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+      "Under **Your borrows** (or **Assets to borrow**) → USDC → **Borrow**",
+      "Amount **{amount} USDC** → Borrow → sign in ForDefi"
+    ],
+    "spark_repay": [
+      "Open {link} (scroll down to your borrow)",
+      "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+      "Borrow USDS → **Repay** → choose **USDC** as the token you pay with (the app swaps it to USDS)",
+      "Amount **{amount}** → Repay → sign in ForDefi"
+    ],
+    "morpho_repay": [
+      "Open {link}",
+      "Connect **{wallet}** with the ForDefi extension (World Chain)",
+      "**Repay** → amount **{amount} USDC.e** → sign in ForDefi"
+    ],
+    "morpho_add_collateral": [
+      "Open {link}",
+      "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+      "Open the **wstETH/USDC** position (maturity {maturity})",
+      "**Supply** collateral → **{amount} wstETH** → sign in ForDefi"
+    ],
+    "vault_withdraw": [
+      "Open {link}",
+      "Connect **{wallet}** with the ForDefi extension (Ethereum)",
+      "**Withdraw** → **{amount} USDC** → sign in ForDefi"
+    ]
+  }
 }

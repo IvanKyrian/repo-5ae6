@@ -95,8 +95,12 @@ He gives the context; you do the rest, in this order.
      - wallet, chain, protocol name, and a link to the position page
      - collateral and debt tokens, the liquidation threshold `lt`, and the `alert_tag`
      - `repay_accepts`: the tokens the repay takes
-     - click-by-click `repay` steps. Copy them from the entry on the same protocol and change the
-       chain and link.
+     - click-by-click `repay` steps. Copy them from `step_templates` in `runbook.json` (Aave,
+       Spark, Morpho) and change the chain in brackets.
+
+     Optional fields, when they apply:
+     - `pay_debt_with`: the app swaps for you (Spark: debt USDS, `pay_debt_with: "USDC"`).
+     - `repay_token_note`: the token must arrive as a specific contract (World Chain: USDC.e).
 
      The fix is to repay. `fix_by: add_collateral` exists only for wstETH taken from Aave or
      Spark. Set `can_borrow_for_margin: true` only if Ivan says you can borrow there to fund other
@@ -124,8 +128,9 @@ He gives the context; you do the rest, in this order.
    - what you added: wallet, chain, link, threshold or token
    - the test results
    - the zip
-   - then add: "Upload this zip in Claude → Customize → Skills, in place of
-     liquidity-emergency. Until you do, other chats and other people still use the old version."
+   - then add, in the person's language: "Upload this zip in Claude → Customize → Skills, in
+     place of liquidity-emergency. Until you do, other chats and other people still use the old
+     version."
 
    Every plan's last line shows when the runbook was last updated, so a plan tells you which
    version is live.
