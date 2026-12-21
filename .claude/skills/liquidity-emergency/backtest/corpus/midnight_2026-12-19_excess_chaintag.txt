@@ -1,0 +1,4 @@
+[INFO] [Morpho Midnight] [Liquidity Fund] [Ethereum Mainnet] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+Health factor 1.544 is above the pull-collateral level (1.5385)
+Excess collateral: withdraw ~$1,255,481 to return to target HF 1.25
+Collateral $6,594,749 | Debt $3,673,417 | LTV 55.70% (liq threshold 86.00%)

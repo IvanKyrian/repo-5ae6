@@ -1,0 +1,4 @@
+[INFO] [Aave v3 Mainnet] [0x95e153C9677A2241868D80cD01E43B0B7AB39568] ForDefi Class AB: Liquidity Fund Backup
+Health factor 1.553 is above the pull-collateral level (1.5385)
+Excess collateral: withdraw ~$915,681 to return to target HF 1.25
+Collateral $4,698,047 | Debt $2,481,232 | LTV 79.00% (liq threshold 82.00%)

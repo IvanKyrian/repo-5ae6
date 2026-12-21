@@ -1,0 +1,1 @@
+[INFO] [CURVE] [Ethereum Mainnet] *[yCRV/CRV]* Current price: *0.5659*, price change: :red_circle: *-1.511%* since: 4 minute(s), 54 second(s)

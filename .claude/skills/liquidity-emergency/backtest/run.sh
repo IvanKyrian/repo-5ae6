@@ -36,4 +36,6 @@ head = ["# Liquidity Fund emergency skill — backtest",
 open("RESULTS.md", "w").write("\n".join(head + rows) + "\n" + "".join(body))
 PY
 echo "done: $(ls out | wc -l) plans -> RESULTS.md"
+echo "--- alert-format self-test"
+python3 -I check_corpus.py | tail -1 || fail=1
 exit $fail

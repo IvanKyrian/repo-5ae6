@@ -1,6 +1,6 @@
 ---
 name: liquidity-emergency
-description: Turns a Liquidity Fund margin_bot alert (Slack #bf_bot_alerts — Aave v3 Mainnet, SparkLend Mainnet, Morpho Midnight, Morpho World Chain, Hyperliquid, Lighter, Binance) into exact, click-by-click top-up instructions with a link in every step, using current balances of all Liquidity Fund wallets, vaults and exchanges. Use whenever someone pastes such an alert, or asks how to fix a Liquidity Fund health factor or margin alert.
+description: "Liquidity Fund emergency top-ups. Use it whenever someone pastes a margin_bot alert from the Slack channel bf_bot_alerts (Aave v3 Mainnet, SparkLend Mainnet, Morpho Midnight, Morpho World Chain, Hyperliquid, Lighter, Binance), asks what to do about a Liquidity Fund health factor or margin alert, or asks whether you know the emergency top-up process. It turns the alert into exact click-by-click steps: amounts, wallets, a link for every step, where the money comes from (idle cash, then vaults, then exchange margin, then borrowing) using live balances."
 ---
 
 # Liquidity Fund emergency top-up
@@ -8,16 +8,30 @@ description: Turns a Liquidity Fund margin_bot alert (Slack #bf_bot_alerts — A
 Someone pasted an alert, maybe at 4am. Give them a plan they can follow without thinking:
 open this link, connect this wallet, type this amount, sign.
 
+**This skill is complete. It has every wallet, link, threshold and step.** It replaces the old
+Notion "Emergency Top-up Instructions"; you do not need Notion, past chats or anything else.
+If someone asks whether you know the process or have the context, answer in one line:
+"Yes. Paste the alert from #bf_bot_alerts and I'll give you the exact steps." Then wait for it.
+
 **The plan is computed by `plan.py`. Do not do the maths yourself, do not change the order of the
 sources, and do not add steps.** Your job is to collect the balances, run the scripts and paste
 the result.
+
+The script knows every alert format the bot sends. You don't need to sort them out yourself:
+- health factor alerts
+- "above the pull-collateral level / excess collateral" alerts, which mean no action
+- margin ratio alerts
+- per-position "send X USDC" alerts
+- Hyperliquid isolated (xyz:) alerts
+- other funds, the Hyperliquid BOT Wallet account, and price or chat messages, all of which
+  escalate or are ignored
 
 ## Run it (every time, in this order)
 
 Paths are relative to this skill's folder. Use a scratch folder for the files (called `$T` below).
 
-1. **Save the alert** exactly as pasted to `$T/alert.txt`. Keep the brackets, the `&lt;` and the
-   wallet address.
+1. **Save the alert** exactly as pasted to `$T/alert.txt`. Keep the brackets and the wallet
+   address. Both `<` and `&lt;` work.
 2. **Get balances.** Make these Knowledge Layer calls in parallel:
    - `portfolio_positions`, once per wallet in `runbook.json` → `wallets` (FD1, FD2, FD3, INFLOWS).
      Use the query `wallet=<address>&include_derivatives=false&min_abs_usd=1000&limit=500`.
@@ -103,8 +117,15 @@ This is so you can explain the plan. Never use it to change the plan.
 - **Morpho Midnight matures 2026-12-25 15:00 UTC.** After that date, the `midnight_wsteth` entry in
   `runbook.json` must be updated to the new market or removed.
 
+## Self-test
+
+`python3 backtest/check_corpus.py` runs every real alert format saved from #bf_bot_alerts. It
+must end with "34/34 passed". Run it if someone asks whether the skill works.
+
 ## Maintaining it
 
 - Change wallets, links, vaults, thresholds and click-by-click texts **only in `runbook.json`**.
-- After any change, run `bash backtest/run.sh`. It re-runs every saved real alert. Then read
-  `backtest/RESULTS.md`.
+- When the bot sends a new alert format, save it in `backtest/corpus/` and add its expected
+  verdict to `expected.json`. Then run the self-test.
+- The full backtest with historical balances (`backtest/run.sh`) lives in the repo
+  IvanKyrian/repo-5ae6.

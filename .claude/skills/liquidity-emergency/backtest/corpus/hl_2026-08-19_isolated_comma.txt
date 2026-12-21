@@ -1,0 +1,1 @@
+[INFO] [Hyperliquid] [Liquidity Fund (ForDefi Class AB: Liquidity Fund Backup Wallet)] [xyz:CRCL] market price: 73.43, liquidation price: 84.38]. Please send 2,000 USDC into the isolated margin for xyz:CRCL — please allocate it to your Hyperliquid account immediately!

@@ -1,0 +1,6 @@
+[INFO] [SparkLend Mainnet] [ETH Fund] [0x4f7f57aa120E51477D7b36F95288b88aF5B21021]
+Health factor 1.398 (alert &lt; 1.4)
+Distance to liquidation: 28.5% collateral price drop
+Liquidation price: wstETH $1,224 (now $1,711, -28.5%)
+Supply ~$203,869 collateral to restore HF &gt;= 1.5273
+Collateral $2,201,714 | Debt $1,323,047 | LTV 83.00% (liq threshold 84.00%)

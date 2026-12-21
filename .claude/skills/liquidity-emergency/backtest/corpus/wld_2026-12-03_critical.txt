@@ -1,0 +1,6 @@
+[CRITICAL] [Morpho World Chain] [Liquidity Fund] [WBTC/USDC World Chain] [0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352]
+Health factor 1.109 (alert &lt; 1.1111)
+Distance to liquidation: 9.8% collateral price drop
+Liquidation price: WBTC $50,198 (now $55,679, -9.8%)
+Supply ~$95,104 collateral to restore HF &gt;= 1.25
+Collateral $1,504,642 | Debt $1,100,625 | LTV 73.15% (liq threshold 86.00%)

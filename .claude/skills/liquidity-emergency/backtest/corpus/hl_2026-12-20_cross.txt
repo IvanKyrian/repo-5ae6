@@ -1,0 +1,1 @@
+[INFO] [Hyperliquid] [Liquidity Fund (ForDefi Backup Wallet)] Margin ratio 20.79%. Send 31,000 USDC.

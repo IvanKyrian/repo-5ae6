@@ -1,0 +1,6 @@
+[INFO] [Aave v3 Mainnet] [Ethereum Mainnet] [0x95e153C9677A2241868D80cD01E43B0B7AB39568] ForDefi Class AB: Liquidity Fund Backup
+Health factor 1.256 (alert &lt; 1.261)
+Distance to liquidation: 20.4% collateral price drop
+Liquidation price: wstETH $1,516 (now $1,903, -20.4%)
+Supply ~$0 collateral to restore HF &gt;= 1.25
+Collateral $5,424,728 | Debt $3,541,771 | LTV 79.00% (liq threshold 82.00%)

@@ -1,0 +1,1 @@
+[WARNING] [Hyperliquid] [Liquidity Fund (BOT Wallet)] [xyz:MRVL] market price: 246.45, liquidation price: 273.39]. Please send 58,000 USDC into the isolated margin for xyz:MRVL — please allocate it to your Hyperliquid account immediately!

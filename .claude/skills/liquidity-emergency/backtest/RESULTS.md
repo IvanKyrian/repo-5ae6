@@ -59,7 +59,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - Withdraw free margin from Hyperliquid (ForDefi 1 (0xBa5d…a352)): up to **1,132,791** → https://app.hyperliquid.xyz/portfolio
 
 #### Wallets
-- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568`
+- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
 
 ---
@@ -116,8 +116,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-23 00:00 UTC; exchanges: no 
 - Withdraw from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2 (0x95e1…9568), Ethereum): up to **300,041** → https://app.plume.org/lend/aerie
 
 #### Wallets
-- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568`
-- **ForDefi 3**: `0x3279b8bdc7e345872a98ac2ae3780f692c930b4d`
+- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
+- **ForDefi 3**: `0x3279b8bdc7e345872a98ac2ae3780f692c930b4d` → https://debank.com/profile/0x3279b8bdc7e345872a98ac2ae3780f692c930b4d
 
 
 ---
@@ -160,7 +160,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 - https://app.spark.finance/my-portfolio → wstETH Levered Basis Spark health factor **≥ 1.25**
 
 #### Wallets
-- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568`
+- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
 
 ---
@@ -208,7 +208,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 - Withdraw from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2 (0x95e1…9568), Ethereum): up to **1,020,540** → https://app.plume.org/lend/aerie
 
 #### Wallets
-- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352`
+- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
 
 ---
@@ -246,7 +246,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-01 00:00 UTC; exchanges: no 
 - https://app.hyperliquid.xyz/portfolio → margin ratio back under the alert level; the bot stops alerting within the hour.
 
 #### Wallets
-- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352`
+- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
 
 ---
@@ -294,7 +294,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no 
 - Borrow USDC on wstETH Levered Basis AAVE (stays at the target): up to **98,330** → https://app.aave.com/?marketName=proto_mainnet_v3
 
 #### Wallets
-- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352`
+- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
 
 ---
@@ -331,7 +331,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no 
 - Idle USDT in ForDefi 2 (0x95e1…9568) on Ethereum: up to **294,783** → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
 #### Wallets
-- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352`
+- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
 
 ---
@@ -405,8 +405,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - Withdraw free margin from Hyperliquid (ForDefi 1 (0xBa5d…a352)): up to **1,132,791** → https://app.hyperliquid.xyz/portfolio
 
 #### Wallets
-- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568`
-- **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734`
+- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
+- **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
 
 ---
@@ -490,9 +490,9 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - Borrow USDC on wstETH Levered Basis Spark (stays at the target): up to **119,912** → https://app.spark.finance/my-portfolio
 
 #### Wallets
-- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352`
-- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568`
-- **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734`
+- **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
+- **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
+- **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
 
 ---

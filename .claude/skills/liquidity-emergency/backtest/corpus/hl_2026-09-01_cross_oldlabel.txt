@@ -1,0 +1,1 @@
+[INFO] [Hyperliquid] [Liquidity Fund (ForDefi)] Margin ratio 30.04%. Send 302,000 USDC.

@@ -1,0 +1,5 @@
+[WARNING] [SparkLend Mainnet] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+Health factor 1.190 (alert &lt; 1.2)
+Distance to liquidation: 16.0% collateral price drop
+Supply ~$5 collateral to restore HF &gt;= 1.25
+Collateral $99 | Debt $70 | LTV 83.00% (liq threshold 84.00%)

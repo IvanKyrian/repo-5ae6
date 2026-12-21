@@ -1,0 +1,1 @@
+[WARNING] [Lighter] [Liquidity Fund (ForDefi Backup Wallet)] Margin ratio 16.64%. Send 371,000 USDC.

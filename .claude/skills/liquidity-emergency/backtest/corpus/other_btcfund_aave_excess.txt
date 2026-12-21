@@ -1,0 +1,4 @@
+[INFO] [Aave v3 Ethereum] [BTC Fund] [Ethereum Mainnet] [0x24b89D942F4b0c8f1380247187C63A9D0fC16E60]
+Health factor 1.421 is above the pull-collateral level (1.3448)
+Excess collateral: withdraw ~$61,631 to return to target HF 1.2381
+Collateral $479,881 | Debt $287,143 | LTV 81.00% (liq threshold 85.00%)

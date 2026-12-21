@@ -1,0 +1,6 @@
+[INFO] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
+Health factor 1.208 (alert &lt; 1.25)
+Distance to liquidation: 17.2% collateral price drop
+Liquidation price: wstETH $1,413 (now $1,707, -17.2%)
+Supply ~$179,956 collateral to restore HF &gt;= 1.25
+Collateral $5,159,312 | Debt $3,673,417 | LTV 71.20% (liq threshold 86.00%)

@@ -226,7 +226,10 @@
           "Connect **{wallet}** with the ForDefi extension",
           "**Withdraw** → **{amount} USDC** → it arrives as USDC on **Arbitrum** in {wallet} (~5 min)"
         ]
-      }
+      },
+      "account_contains": [
+        "ForDefi"
+      ]
     },
     "lighter": {
       "name": "Lighter",
@@ -248,7 +251,10 @@
           "Connect **{wallet}** with the ForDefi extension",
           "**Withdraw** → **Fast** → USDC **{amount}** → chain **{chain}** → recipient **{wallet}** → sign in ForDefi"
         ]
-      }
+      },
+      "account_contains": [
+        "ForDefi"
+      ]
     },
     "binance": {
       "name": "Binance",
@@ -267,7 +273,10 @@
           "**Send** **{amount} USDC** (or USDT) on **Ethereum** to the Binance deposit address **0x74b89d59cda41426f4593d0c9cb5a6c1d5fa0827** → sign",
           "When it lands (~3 min), open {link} → **Transfer** → from **Spot** to **USDⓈ-M Futures** → {amount}"
         ]
-      }
+      },
+      "account_contains": [
+        "Liquidity Fund"
+      ]
     }
   },
   "vaults": [

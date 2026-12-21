@@ -85,14 +85,19 @@ def parse_alert(text):
     a["level"] = tags[0] if tags and tags[0] in ("INFO", "WARNING", "CRITICAL") else "INFO"
     m = re.search(r"0x[a-fA-F0-9]{40}", t)
     a["wallet_addr"] = m.group(0) if m else None
-    if "Health factor" in t:
+    P = r"([\d,]+(?:\.\d+)?(?:[eE][+]?\d+)?)"  # 1,571.41 / 4.4E+4 / 144918.11
+    if re.search(r"Health factor\s+[\d.]+", t):
         a["kind"] = "health"
         g = lambda p: (re.search(p, t) or [None, None])[1]
         a["hf"] = float(g(r"Health factor\s+([\d.]+)"))
         thr = g(r"alert\s*<\s*([\d.]+)")
         a["alert_threshold"] = float(thr) if thr else None
         d = g(r"Distance to liquidation:\s*([\d.]+)%")
-        a["distance"] = float(d) / 100 if d else None
+        a["distance"] = float(d) / 100 if d else (1 - 1 / a["hf"] if a["hf"] > 0 else 0)
+        # "Health factor 1.555 is above the pull-collateral level (1.5385) / Excess collateral: withdraw ~$X"
+        a["excess"] = "pull-collateral" in t or "Excess collateral" in t
+        exc = g(r"withdraw ~\$([\d,\.]+)")
+        a["excess_usd"] = num(exc) if exc else None
         m = re.search(r"Liquidation price:\s*(\w+)\s*\$([\d,\.]+)\s*\(now\s*\$([\d,\.]+)", t)
         if m:
             a["asset"], a["liq_price"], a["price"] = m.group(1), num(m.group(2)), num(m.group(3))
@@ -105,23 +110,29 @@ def parse_alert(text):
         a["bot_supply_usd"] = num(sup) if sup else None
         mat = g(r"maturity\s+(\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2} UTC)?)")
         a["maturity"] = mat
-    else:
+    elif re.search(r"[Ss]end\s+" + P + r"\s+(?:USDT/USDC|USDC|USDT)", t):
         a["kind"] = "margin"
         m = re.search(r"\[(xyz:[A-Za-z0-9]+)\]", t)
         a["isolated_market"] = m.group(1) if (m and "isolated margin" in t) else None
-        m = re.search(r"[Ss]end\s+([\d.,]+(?:[eE][+]?\d+)?)\s+(?:USDT/USDC|USDC)", t)
+        m = re.search(r"[Ss]end\s+" + P + r"\s+(?:USDT/USDC|USDC|USDT)", t)
         a["amount"] = num(m.group(1)) if m else None
         m = re.search(r"Margin ratio:?\s*([\d.]+)%", t)
         a["margin_ratio"] = float(m.group(1)) / 100 if m else None
-        m = re.search(r"market price:\s*([\d.]+),\s*liquidation price:\s*([\d.]+)", t)
+        m = re.search(r"market price:\s*" + P + r",\s*liquidation price:\s*" + P, t)
         if m:
-            a["mark"], a["liq_price"] = float(m.group(1)), float(m.group(2))
+            a["mark"], a["liq_price"] = num(m.group(1)), num(m.group(2))
+        a["account"] = tags[2] if len(tags) > 2 and tags[0] in ("INFO", "WARNING", "CRITICAL") else ""
+    else:
+        a["kind"] = "unknown"
     return a
 
 
 def identify(rb, a):
     tags_l = [x.lower() for x in a["tags"]]
     raw_l = a["raw"].lower()
+    if a["kind"] == "unknown":
+        return None, ("This is not a top-up alert (no health factor and no amount to send). "
+                      "Nothing to do with it here: paste the margin_bot alert from #bf_bot_alerts.")
     if any(x in raw_l for x in ("btc fund", "eth fund")) and "liquidity fund" not in raw_l:
         return None, "This alert is for another fund (not the Liquidity Fund). This runbook does not cover it."
     wkey = rb.wkey_by_addr(a["wallet_addr"]) if a["wallet_addr"] else None
@@ -135,6 +146,11 @@ def identify(rb, a):
                       f"Do not improvise: call {rb.d['escalate_to']}.")
     for key, ex in rb.exchanges.items():
         if ex["alert_tag"].lower() in tags_l:
+            acct = a.get("account", "")
+            ok = ex.get("account_contains", [])
+            if ok and not any(s.lower() in acct.lower() for s in ok):
+                return None, (f"This {ex['name']} account (“{acct}”) is not the Liquidity Fund account in this "
+                              f"runbook. Do not improvise: call {rb.d['escalate_to']}.")
             return ("exchange", key), None
     return None, f"Exchange not in the runbook. Call {rb.d['escalate_to']}."
 
@@ -369,7 +385,7 @@ def render_wallets(o, rb, keys):
     for k in keys:
         if k in rb.wallets:
             w = rb.wallets[k]
-            o(f"- **{w['name']}**: `{w['address']}`")
+            o(f"- **{w['name']}**: `{w['address']}` → {rb.links['debank'].format(address=w['address'])}")
     o()
 
 
@@ -391,6 +407,21 @@ def no_action(o, rb, hf_t, gap=None):
           "If the next alert is worse, paste it here.")
     else:
         o(f"✅ **No action.** HF is already at or above {hf_t:.2f}. Keep watching the channel.")
+
+
+def plan_excess(rb, st, a, key, d, o):
+    """'Health factor is above the pull-collateral level': the position is SAFER than target."""
+    lp = rb.levered[key]
+    hf_t = 1 / (1 - d)
+    header(o, rb, a, lp["name"], f"{lp['protocol']} · {rb.chain(lp['chain'])} · {rb.wname(lp['wallet'])}")
+    retitle_no_action(o)
+    o(f"✅ **No action. Not an emergency.** HF {a['hf']:.3f} is *above* the target {hf_t:.2f}: the position "
+      "has more collateral than it needs.")
+    o()
+    if a.get("excess_usd"):
+        o(f"The bot says ~${usd(a['excess_usd'])} of collateral could be taken out and it would still be at HF "
+          f"{hf_t:.2f}. That is optional rebalancing, not a top-up: only do it if {rb.d['escalate_to']} ask.")
+    o(f"Position: {lp['link']}")
 
 
 def plan_repay(rb, st, a, key, d, o):
@@ -578,7 +609,9 @@ def main():
         return
     kind, key = ident
     if kind == "levered":
-        if rb.levered[key].get("fix_by") == "add_collateral":
+        if a.get("excess"):
+            plan_excess(rb, st, a, key, d, o)
+        elif rb.levered[key].get("fix_by") == "add_collateral":
             plan_midnight(rb, st, a, key, d, o)
         else:
             plan_repay(rb, st, a, key, d, o)
