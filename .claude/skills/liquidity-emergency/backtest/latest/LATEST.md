@@ -196,8 +196,6 @@ _Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)
 #### ➡️ Add **106 wstETH** (≈ $180,942) of collateral to Midnight
 **Do not repay the Midnight debt** (fixed term) and **do not buy ETH**: move wstETH out of Aave or Spark.
 
-_Matures 2026-12-25 15:00 UTC. After that date this position no longer exists: if you get this alert after it, call Royce / Ivan._
-
 **Take it from wstETH Levered Basis Spark**: no repay needed; it stays at HF ≈ 1.40 after the withdrawal.
 _(Backup: wstETH Levered Basis AAVE — no repay needed, HF ≈ 1.30 after.)_
 

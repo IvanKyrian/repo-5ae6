@@ -194,7 +194,7 @@ def candidates(rb, st, mode, dest_wallet, dest_chain, accepts, exclude_exchange=
             continue
         if (e.get("can_pull") or 0) < rb.min_src:
             continue
-        land = "arb" if key == "hyperliquid" else (dest_chain if dest_chain in ("eth", "arb") else "eth")
+        land = ex.get("withdraw_lands_on") or (dest_chain if dest_chain in ("eth", "arb") else "eth")
         c.append(Piece("exchange", f"Withdraw free margin from {ex['name']} ({rb.wname(ex['wallet'])})",
                        ex["wallet"], land, "USDC", e["can_pull"], ex["steps"]["withdraw"], ref=ex))
     if mode == "pump":
@@ -439,7 +439,7 @@ def plan_repay(rb, st, a, key, d, o):
     if R_exact < rb.min_src:
         return no_action(o, rb, hf_t, R_exact)
     R = ceil_to(R_exact, 1000)
-    what = (f"**{usd(R)}** of the {lp['debt']} debt (pay with USDC)" if lp["debt"] == "USDS"
+    what = (f"**{usd(R)}** of the {lp['debt']} debt (pay with {lp['pay_debt_with']})" if lp.get("pay_debt_with")
             else f"**{usd(R)} {lp['debt']}**")
     o(f"## ➡️ Repay {what} on {lp['protocol']}")
     if a.get("bot_supply_usd"):
@@ -480,10 +480,6 @@ def plan_midnight(rb, st, a, key, d, o):
     o(f"## ➡️ Add **{units} wstETH** (≈ ${usd(units * px)}) of collateral to Midnight")
     o("**Do not repay the Midnight debt** (fixed term) and **do not buy ETH**: move wstETH out of Aave or Spark.")
     o()
-    if a.get("maturity"):
-        o(f"_Matures {a['maturity']}. After that date this position no longer exists: if you get this alert "
-          f"after it, call {rb.d['escalate_to']}._")
-        o()
     idle = sum(r["amount"] for r in st.get("wsteth_idle", []) if r["wallet"] == lp["wallet"])
     need = max(0, units - math.floor(idle))
     options = []
@@ -555,7 +551,7 @@ def plan_exchange(rb, st, a, key, d, o):
         return
     A = ceil_to(A_exact, 1000)
     where = f" into the **isolated margin of {a['isolated_market']}**" if a.get("isolated_market") else ""
-    accepts = ["USDC", "USDT"] if key == "binance" else ["USDC"]
+    accepts = ex.get("accepts") or ["USDC"]
     used, short_by, backups = source_cash(rb, st, A, "pump", ex["wallet"], ex["deposit_chain"], accepts,
                                           exclude_exchange=key, tltv=d)
     # Name the token that actually gets sent (Binance takes USDC or USDT; anything else arrives as USDC).

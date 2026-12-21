@@ -1,5 +1,5 @@
 {
-  "skill_version": "liquidity-emergency v3.1 (2026-12-21)",
+  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 19:23 UTC: v3.2: positions and money sources can be added by message)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,
@@ -140,7 +140,8 @@
           "**Borrow** → USDC",
           "Amount **{amount} USDC** → Borrow → sign in ForDefi"
         ]
-      }
+      },
+      "pay_debt_with": "USDC"
     },
     "midnight_wsteth": {
       "name": "wstETH Levered Basis Morpho Midnight",
@@ -170,8 +171,7 @@
           "Open the **wstETH/USDC** position (maturity {maturity})",
           "**Supply** collateral → **{amount} wstETH** → sign in ForDefi"
         ]
-      },
-      "_note": "Fixed-term market 0x20db…4f03 matures 2026-12-25 15:00 UTC. When it is rolled, update position_index and maturity here."
+      }
     },
     "wld_wbtc": {
       "name": "WBTC Levered Basis Morpho WLD",
@@ -230,7 +230,8 @@
       },
       "account_contains": [
         "ForDefi"
-      ]
+      ],
+      "withdraw_lands_on": "arb"
     },
     "lighter": {
       "name": "Lighter",
@@ -277,6 +278,10 @@
       },
       "account_contains": [
         "Liquidity Fund"
+      ],
+      "accepts": [
+        "USDC",
+        "USDT"
       ]
     }
   },
@@ -348,6 +353,12 @@
         "Connect **{wallet}** with the ForDefi extension",
         "Open the USDC/USDG position → **Remove liquidity** 100% → sign in ForDefi"
       ]
+    }
+  ],
+  "changelog": [
+    {
+      "when": "2026-12-21 19:23 UTC",
+      "what": "v3.2: positions and money sources can be added by message"
     }
   ]
 }
