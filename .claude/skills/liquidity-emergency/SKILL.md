@@ -151,8 +151,8 @@ This is so you can explain the plan. Never use it to change the plan.
   - The bot's "supply ~$X collateral" is NOT the repay amount. Ignore it.
   - Spark debt is USDS, but Spark accepts repayment in USDC.
   - World Chain debt is USDC.e: bridge into USDC.e.
-- **Morpho Midnight** (fixed term):
-  - Never repay it, and never buy ETH.
+- **Morpho Midnight:**
+  - Add wstETH. Never buy ETH.
   - Add `debt / target LTV − collateral` worth of wstETH.
   - Withdraw that wstETH from Aave or Spark. Use whichever one needs the smaller repay to stay
     at the target, and on a tie, the one left healthier.
@@ -199,5 +199,8 @@ Run both of these if someone asks whether the skill works:
   To do it by message, follow "Add or change a position by message" above.
 - When the bot sends a new alert format, save it in `backtest/corpus/` and add its expected
   verdict to `expected.json`. Then run the self-test.
-- The full backtest with historical balances (`backtest/run.sh`) lives in the repo
-  IvanKyrian/repo-5ae6.
+- **If someone asks to see the backtest or every answer the agent gives:** run
+  `python3 backtest/report.py --out /mnt/user-data/outputs/BACKTEST.md` (or any folder they can
+  download from) and give them the file. It re-runs every saved alert (the latest real alert of
+  each position, older real alerts, simulated stress tests and every alert format) with the
+  balances of its day, and shows each full answer and how long it took. Say how many were OK.

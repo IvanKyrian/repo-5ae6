@@ -14,8 +14,8 @@ Each line: the last real alert of each position, run against the balances of tha
 | 6_binance_2026-12-07 | real alert | INFO | **No action.** The bot is not asking for money (send 0). Keep watching the channel. | — |
 | 6b_binance_2026-10-01 | real alert | WARNING | Deposit **139,000 USDC** on Binance | 139,000 idle USDC in ForDefi 1 (no move needed) |
 | 7_lighter_2026-08-30 | real alert | INFO | Deposit **14,000 USDC** on Lighter | 14,000 idle USDC in ForDefi 1 (no move needed) |
-| S1_SIMULATED_midnight_eth-12pct_2026-12-21 | simulated | WARNING | Add **249 wstETH** (≈ $406,119) of collateral to Midnight | 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 75,000 from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2) |
-| S2_SIMULATED_hyperliquid_crash_2026-12-21 | simulated | CRITICAL | Deposit **3,500,000 USDC** on Hyperliquid | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 1,001,058 from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi 1) + 1,961,595 from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi Inflows) + 284,000 from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2) |
+| S1_SIMULATED_midnight_eth-12pct_2026-12-21 | simulated | WARNING | Add **249 wstETH** (≈ $406,119) of collateral to Midnight | 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 75,000 from Aerie x Plume USDC Core (ForDefi 2) |
+| S2_SIMULATED_hyperliquid_crash_2026-12-21 | simulated | CRITICAL | Deposit **3,500,000 USDC** on Hyperliquid | 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 1,001,058 from Morpho Lend Re7 VVV Vault (ForDefi 1) + 1,961,595 from Morpho Lend Re7 VVV Vault (ForDefi Inflows) + 284,000 from Aerie x Plume USDC Core (ForDefi 2) |
 | S3_SIMULATED_aave_rseth_loop_FD1_2026-12-21 | simulated | WARNING | ⚠️ This position is not in the runbook (protocol/wallet not recognised). Do not improvise: call Royce / Ivan. | — |
 
 ---
@@ -52,16 +52,16 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 
 #### Backups (only if a step above fails, in this order)
 - Idle USDC in ForDefi Inflows (0x3613…2734) on Ethereum: up to **54,249** → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
-- Withdraw from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2 (0x95e1…9568), Ethereum): up to **573,041** → https://app.plume.org/lend/aerie
-- Withdraw from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi Inflows (0x3613…2734), Base): up to **1,961,595** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
-- Withdraw from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi 1 (0xBa5d…a352), Base): up to **1,001,058** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw from Aerie x Plume USDC Core (ForDefi 2 (0x95e1…9568), Ethereum): up to **573,041** → https://app.plume.org/lend/aerie
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi Inflows (0x3613…2734), Base): up to **1,961,595** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi 1 (0xBa5d…a352), Base): up to **1,001,058** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
 - Withdraw free margin from Lighter (ForDefi 1 (0xBa5d…a352)): up to **517,957** → https://app.lighter.xyz/portfolio
 - Withdraw free margin from Hyperliquid (ForDefi 1 (0xBa5d…a352)): up to **1,132,791** → https://app.hyperliquid.xyz/portfolio
 
 #### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -76,7 +76,7 @@ _SparkLend (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 **Target:** HF 1.25 (20% from liquidation) = LTV 67.2% (liquidation threshold 84%)
 
 ✅ **No action.** Only $948 away from HF 1.25 — not worth moving money. If the next alert is worse, paste it here.
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -116,20 +116,20 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-23 00:00 UTC; exchanges: no 
 - https://app.spark.finance/my-portfolio → health factor **≥ 1.25**. If the bot alerts again, paste the new alert here.
 
 #### Backups (only if a step above fails, in this order)
-- Withdraw from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2 (0x95e1…9568), Ethereum): up to **300,041** → https://app.plume.org/lend/aerie
+- Withdraw from Aerie x Plume USDC Core (ForDefi 2 (0x95e1…9568), Ethereum): up to **300,041** → https://app.plume.org/lend/aerie
 
 #### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi 3**: `0x3279b8bdc7e345872a98ac2ae3780f692c930b4d` → https://debank.com/profile/0x3279b8bdc7e345872a98ac2ae3780f692c930b4d
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
 
 <!-- 3_midnight_2026-12-15 -->
 # 🟡 Act — wstETH Levered Basis Morpho Midnight
-_Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
+_Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 > [INFO] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
 
@@ -137,9 +137,7 @@ _Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)
 **Target:** HF 1.25 (20% from liquidation) = LTV 68.8% (liquidation threshold 86%)
 
 ### ➡️ Add **106 wstETH** (≈ $180,942) of collateral to Midnight
-**Do not repay the Midnight debt** (fixed term) and **do not buy ETH**: move wstETH out of Aave or Spark.
-
-_Matures 2026-12-25 15:00 UTC. After that date this position no longer exists: if you get this alert after it, call Royce / Ivan._
+**Do not buy ETH**: move wstETH out of Aave or Spark.
 
 **Take it from wstETH Levered Basis Spark**: no repay needed; it stays at HF ≈ 1.40 after the withdrawal.
 _(Backup: wstETH Levered Basis AAVE — no repay needed, HF ≈ 1.30 after.)_
@@ -167,7 +165,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 #### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -210,14 +208,14 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 
 #### Backups (only if a step above fails, in this order)
 - Idle USDT in ForDefi 1 (0xBa5d…a352) on Ethereum: up to **400,254** → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
-- Withdraw from USDC/USDG Uniswap pool (ForDefi 1 (0xBa5d…a352), Ethereum): up to **251,017** → https://app.uniswap.org/portfolio/pools
-- Withdraw from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi Inflows (0x3613…2734), Base): up to **1,502,906** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
-- Withdraw from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2 (0x95e1…9568), Ethereum): up to **1,020,540** → https://app.plume.org/lend/aerie
+- Withdraw from USDC/USDG Uniswap Pool (ForDefi 1 (0xBa5d…a352), Ethereum): up to **251,017** → https://app.uniswap.org/portfolio/pools
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi Inflows (0x3613…2734), Base): up to **1,502,906** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw from Aerie x Plume USDC Core (ForDefi 2 (0x95e1…9568), Ethereum): up to **1,020,540** → https://app.plume.org/lend/aerie
 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -257,7 +255,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-01 00:00 UTC; exchanges: no 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -269,7 +267,7 @@ _Binance · Liquidity Fund · any ForDefi wallet_
 > [INFO] [Binance] [Liquidity Fund] Margin ratio: 12.44% Send 0 USDT/USDC to your Binance account now!
 
 ✅ **No action.** The bot is not asking for money (send 0). Keep watching the channel.
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -301,14 +299,14 @@ _Balances used: wallets/vaults PMS snapshot 2026-10-01 00:00 UTC; exchanges: no 
 - https://www.binance.com/en/my/wallet/account/main → margin ratio back under the alert level; the bot stops alerting within the hour.
 
 #### Backups (only if a step above fails, in this order)
-- Withdraw from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2 (0x95e1…9568), Ethereum): up to **300,245** → https://app.plume.org/lend/aerie
+- Withdraw from Aerie x Plume USDC Core (ForDefi 2 (0x95e1…9568), Ethereum): up to **300,245** → https://app.plume.org/lend/aerie
 - Borrow USDC on wstETH Levered Basis Spark (stays at the target): up to **200,737** → https://app.spark.finance/my-portfolio
 - Borrow USDC on wstETH Levered Basis AAVE (stays at the target): up to **98,330** → https://app.aave.com/?marketName=proto_mainnet_v3
 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -347,14 +345,14 @@ _Balances used: wallets/vaults PMS snapshot 2026-08-30 00:00 UTC; exchanges: no 
 #### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
 
 <!-- S1_SIMULATED_midnight_eth-12pct_2026-12-21 -->
 # 🟠 Act now — wstETH Levered Basis Morpho Midnight
-_Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
+_Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 > [WARNING] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
 
@@ -362,14 +360,12 @@ _Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)
 **Target:** HF 1.25 (20% from liquidation) = LTV 68.8% (liquidation threshold 86%)
 
 ### ➡️ Add **249 wstETH** (≈ $406,119) of collateral to Midnight
-**Do not repay the Midnight debt** (fixed term) and **do not buy ETH**: move wstETH out of Aave or Spark.
-
-_Matures 2026-12-25 15:00 UTC. After that date this position no longer exists: if you get this alert after it, call Royce / Ivan._
+**Do not buy ETH**: move wstETH out of Aave or Spark.
 
 **Take it from wstETH Levered Basis Spark**: repay 329,000 USDC there first; it stays at HF ≈ 1.25 after the withdrawal.
 _(Backup: wstETH Levered Basis AAVE — 760,000 USDC repay, HF ≈ 1.25 after.)_
 
-**Money from:** 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 75,000 from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2)
+**Money from:** 200,000 idle USDC in ForDefi 2 (no move needed) + 54,249 idle USDC in ForDefi Inflows + 75,000 from Aerie x Plume USDC Core (ForDefi 2)
 
 _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z. If a step fails because the money is not there, use the next line in **Backups**._
 
@@ -384,7 +380,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
    - Open https://app.fordefi.com → wallet **ForDefi Inflows (0x3613…2734)**
    - **Send** 54,249 USDC on **Ethereum** to **ForDefi 2** `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → sign
 
-**1.4 Withdraw 75,000 USDC from Aerie x Plume USDC Core (Morpho vault)**
+**1.4 Withdraw 75,000 USDC from Aerie x Plume USDC Core**
    - Open https://app.plume.org/lend/aerie
    - Connect **ForDefi 2 (0x95e1…9568)** with the ForDefi extension (Ethereum)
    - **Withdraw** → **75,000 USDC** → sign in ForDefi
@@ -415,8 +411,8 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - https://app.spark.finance/my-portfolio → wstETH Levered Basis Spark health factor **≥ 1.25**
 
 #### Backups (only if a step above fails, in this order)
-- Withdraw from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi Inflows (0x3613…2734), Base): up to **1,961,595** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
-- Withdraw from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi 1 (0xBa5d…a352), Base): up to **1,001,058** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi Inflows (0x3613…2734), Base): up to **1,961,595** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
+- Withdraw from Morpho Lend Re7 VVV Vault (ForDefi 1 (0xBa5d…a352), Base): up to **1,001,058** → https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
 - Withdraw free margin from Lighter (ForDefi 1 (0xBa5d…a352)): up to **517,957** → https://app.lighter.xyz/portfolio
 - Withdraw free margin from Hyperliquid (ForDefi 1 (0xBa5d…a352)): up to **1,132,791** → https://app.hyperliquid.xyz/portfolio
 
@@ -424,7 +420,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -438,7 +434,7 @@ _Hyperliquid · Liquidity Fund · ForDefi 1 (0xBa5d…a352)_
 ### ➡️ Deposit **3,500,000 USDC** on Hyperliquid
 _Margin ratio 71.20%; the bot asks for 3,500,000 (rounded up)._
 
-**Money from:** 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 1,001,058 from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi 1) + 1,961,595 from Re7 Venice ecosystem USDC (Morpho vault) (ForDefi Inflows) + 284,000 from Aerie x Plume USDC Core (Morpho vault) (ForDefi 2)
+**Money from:** 200,000 idle USDC in ForDefi 2 + 54,249 idle USDC in ForDefi Inflows + 1,001,058 from Morpho Lend Re7 VVV Vault (ForDefi 1) + 1,961,595 from Morpho Lend Re7 VVV Vault (ForDefi Inflows) + 284,000 from Aerie x Plume USDC Core (ForDefi 2)
 
 _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026-12-21T17:48Z. If a step fails because the money is not there, use the next line in **Backups**._
 
@@ -461,7 +457,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
    - From **Ethereum** · USDC · **54,249** → To **Arbitrum** · **USDC**
    - Recipient → **ForDefi 1** `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` (paste it, check the first and last 4) → Bridge → sign in ForDefi (usually 1–5 min)
 
-**1.5 Withdraw 1,001,058 USDC from Re7 Venice ecosystem USDC (Morpho vault)**
+**1.5 Withdraw 1,001,058 USDC from Morpho Lend Re7 VVV Vault**
    - Open https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
    - Connect **ForDefi 1 (0xBa5d…a352)** with the ForDefi extension (Base)
    - **Withdraw** → **Max (≈ 1,001,058) USDC** → sign in ForDefi
@@ -472,7 +468,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
    - From **Base** · USDC · **1,001,058** → To **Arbitrum** · **USDC**
    - Recipient = the same wallet → Bridge → sign in ForDefi (usually 1–5 min)
 
-**1.7 Withdraw 1,961,595 USDC from Re7 Venice ecosystem USDC (Morpho vault)**
+**1.7 Withdraw 1,961,595 USDC from Morpho Lend Re7 VVV Vault**
    - Open https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc
    - Connect **ForDefi Inflows (0x3613…2734)** with the ForDefi extension (Base)
    - **Withdraw** → **Max (≈ 1,961,595) USDC** → sign in ForDefi
@@ -483,7 +479,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
    - From **Base** · USDC · **1,961,595** → To **Arbitrum** · **USDC**
    - Recipient → **ForDefi 1** `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` (paste it, check the first and last 4) → Bridge → sign in ForDefi (usually 1–5 min)
 
-**1.9 Withdraw 284,000 USDC from Aerie x Plume USDC Core (Morpho vault)**
+**1.9 Withdraw 284,000 USDC from Aerie x Plume USDC Core**
    - Open https://app.plume.org/lend/aerie
    - Connect **ForDefi 2 (0x95e1…9568)** with the ForDefi extension (Ethereum)
    - **Withdraw** → **284,000 USDC** → sign in ForDefi
@@ -512,7 +508,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---

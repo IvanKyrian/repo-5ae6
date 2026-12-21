@@ -13,8 +13,8 @@ import argparse, datetime, json, os, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ["SKILL.md", "runbook.json", "plan.py", "kl_to_state.py", "live_onchain.py", "check_runbook.py",
-         "package.py", "backtest/check_corpus.py"]
-DIRS = ["backtest/corpus", "backtest/live"]
+         "package.py", "backtest/check_corpus.py", "backtest/report.py"]
+DIRS = ["backtest/corpus", "backtest/live", "backtest/alerts", "backtest/states", "backtest/latest"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--note", required=True, help="what changed, one line (goes in the changelog)")

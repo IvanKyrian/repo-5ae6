@@ -74,7 +74,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-21 00:00 UTC; exchanges 2026
 ##### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -138,7 +138,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-05 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -157,7 +157,7 @@ Collateral $6,594,749 | Debt $3,673,417 | LTV 55.70% (liq threshold 86.00%)
 **What liquidity-emergency v3 replies** (balances: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no data):
 
 # ✅ No action — wstETH Levered Basis Morpho Midnight
-_Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
+_Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 > [INFO] [Morpho Midnight] [Liquidity Fund] [Ethereum Mainnet] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
 
@@ -165,7 +165,7 @@ _Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)
 
 The bot says ~$1,255,481 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://markets.morpho.org/portfolio
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -186,7 +186,7 @@ Collateral $5,159,312 | Debt $3,673,417 | LTV 71.20% (liq threshold 86.00%)
 **What liquidity-emergency v3 replies** (balances: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no data):
 
 # 🟡 Act — wstETH Levered Basis Morpho Midnight
-_Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
+_Morpho Midnight (Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)_
 
 > [INFO] [Morpho Midnight] [Liquidity Fund] [wstETH/USDC maturity 2026-12-25 15:00 UTC] [0x95e153C9677A2241868D80cD01E43B0B7AB39568]
 
@@ -194,7 +194,7 @@ _Morpho Midnight (fixed term, Ethereum) · Ethereum · ForDefi 2 (0x95e1…9568)
 **Target:** HF 1.25 (20% from liquidation) = LTV 68.8% (liquidation threshold 86%)
 
 #### ➡️ Add **106 wstETH** (≈ $180,942) of collateral to Midnight
-**Do not repay the Midnight debt** (fixed term) and **do not buy ETH**: move wstETH out of Aave or Spark.
+**Do not buy ETH**: move wstETH out of Aave or Spark.
 
 **Take it from wstETH Levered Basis Spark**: no repay needed; it stays at HF ≈ 1.40 after the withdrawal.
 _(Backup: wstETH Levered Basis AAVE — no repay needed, HF ≈ 1.30 after.)_
@@ -222,7 +222,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-15 00:00 UTC; exchanges: no 
 ##### Wallets
 - **ForDefi 2**: `0x95e153C9677A2241868D80cD01E43B0B7AB39568` → https://debank.com/profile/0x95e153C9677A2241868D80cD01E43B0B7AB39568
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -249,7 +249,7 @@ _Morpho (World Chain) · World Chain · ForDefi 1 (0xBa5d…a352)_
 
 The bot says ~$250,142 of collateral could be taken out and it would still be at HF 1.25. That is optional rebalancing, not a top-up: only do it if Royce / Ivan ask.
 Position: https://app.morpho.org/world-chain/variable/0x787c5ff694f04e20cc6b3932cd662425161109bb0d63b189c48d99e714a3bd69/usdc-wbtc#market
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -313,7 +313,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-04 00:00 UTC; exchanges: no 
 ##### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -370,7 +370,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -426,7 +426,7 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-20 00:00 UTC; exchanges: no 
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 - **ForDefi Inflows**: `0x36139F642BeF1df67d7b2818FAf10BE181012734` → https://debank.com/profile/0x36139F642BeF1df67d7b2818FAf10BE181012734
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 
 
 ---
@@ -477,5 +477,5 @@ _Balances used: wallets/vaults PMS snapshot 2026-12-14 00:00 UTC; exchanges: no 
 ##### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 

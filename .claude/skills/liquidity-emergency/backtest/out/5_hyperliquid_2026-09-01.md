@@ -32,5 +32,5 @@ _Balances used: wallets/vaults PMS snapshot 2026-09-01 00:00 UTC; exchanges: no 
 ### Wallets
 - **ForDefi 1**: `0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352` → https://debank.com/profile/0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352
 
-_liquidity-emergency v3.1 (2026-12-21)_
+_liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)_
 

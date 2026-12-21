@@ -9,8 +9,8 @@ the agent never computes amounts by hand.
 
 Logic (see SKILL.md):
   * DeFi health alert (market falling): repay debt to get back to the target
-    distance to liquidation. Midnight is fixed term: never repay it, add wstETH
-    collateral taken out of Aave or Spark (never buy ETH).
+    distance to liquidation. Midnight: add wstETH collateral taken out of Aave or
+    Spark (never buy ETH).
   * Exchange margin alert (market rising): deposit the USDC the bot asks for.
   * Where the money comes from, in this order:
       1. idle stablecoins in our wallets
@@ -478,7 +478,7 @@ def plan_midnight(rb, st, a, key, d, o):
         return no_action(o, rb, hf_t, X_usd)
     units = math.ceil(X_usd / px)
     o(f"## ➡️ Add **{units} wstETH** (≈ ${usd(units * px)}) of collateral to Midnight")
-    o("**Do not repay the Midnight debt** (fixed term) and **do not buy ETH**: move wstETH out of Aave or Spark.")
+    o("**Do not buy ETH**: move wstETH out of Aave or Spark.")
     o()
     idle = sum(r["amount"] for r in st.get("wsteth_idle", []) if r["wallet"] == lp["wallet"])
     need = max(0, units - math.floor(idle))

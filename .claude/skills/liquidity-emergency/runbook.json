@@ -1,5 +1,5 @@
 {
-  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)",
+  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 20:17 UTC: backtest report with every answer; Midnight wording)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,
@@ -145,7 +145,7 @@
     },
     "midnight_wsteth": {
       "name": "wstETH Levered Basis Morpho Midnight",
-      "protocol": "Morpho Midnight (fixed term, Ethereum)",
+      "protocol": "Morpho Midnight (Ethereum)",
       "wallet": "FD2",
       "chain": "eth",
       "alert_tag": "Morpho Midnight",
@@ -367,6 +367,10 @@
     {
       "when": "2026-12-21 20:12 UTC",
       "what": "zip always named Liquidity Fund Emergency Top-up Instructions.zip"
+    },
+    {
+      "when": "2026-12-21 20:17 UTC",
+      "what": "backtest report with every answer; Midnight wording"
     }
   ],
   "step_templates": {
