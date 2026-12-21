@@ -1,0 +1,4 @@
+[INFO] [Morpho World Chain] [Liquidity Fund] [World Chain] [WBTC/USDC World Chain] [0xBa5d9CC840745AeeeEEDaC5712e32F13AB8ea352]
+Health factor 1.555 is above the pull-collateral level (1.5385)
+Excess collateral: withdraw ~$250,142 to return to target HF 1.25
+Collateral $1,269,179 | Debt $701,098 | LTV 55.24% (liq threshold 86.00%)

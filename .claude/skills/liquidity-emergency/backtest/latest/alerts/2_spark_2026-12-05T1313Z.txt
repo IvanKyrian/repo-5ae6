@@ -1,0 +1,6 @@
+[WARNING] [SparkLend Mainnet] [0x95e153C9677A2241868D80cD01E43B0B7AB39568] ForDefi Class AB: Liquidity Fund Backup
+Health factor 1.188 (alert &lt; 1.2)
+Distance to liquidation: 15.8% collateral price drop
+Liquidation price: wstETH $1,326 (now $1,576, -15.8%)
+Supply ~$116,328 collateral to restore HF &gt;= 1.25
+Collateral $2,238,314 | Debt $1,582,319 | LTV 83.00% (liq threshold 84.00%)

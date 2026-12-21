@@ -1,0 +1,17 @@
+{
+ "as_of": "2026-12-21T19:12Z",
+ "levered": {
+  "aave_wsteth": {
+   "collateral_usd": 5266365.71760708,
+   "debt_usd": 3541615.78246758,
+   "health_rate": 1.2193,
+   "lt_live": 0.82
+  },
+  "spark_wsteth": {
+   "collateral_usd": 2166530.43032808,
+   "debt_usd": 1338224.47329145,
+   "health_rate": 1.3599,
+   "lt_live": 0.84
+  }
+ }
+}

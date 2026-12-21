@@ -1,0 +1,31 @@
+{
+ "accounts": [
+  {
+   "venue": "hyperliquid",
+   "account": "Liquidity Fund (ForDefi Backup Wallet)",
+   "margin_cash_pull_usd": 1166086.3119144784,
+   "margin_cash_add_usd": 0.0,
+   "withdrawable_usd": 939741.382819,
+   "margin_ratio": 0.15038200175554237,
+   "observed_at": "2026-12-21T19:11:57Z"
+  },
+  {
+   "venue": "lighter",
+   "account": "Liquidity Fund (ForDefi Backup Wallet)",
+   "margin_cash_pull_usd": 503732.6067670195,
+   "margin_cash_add_usd": 0.0,
+   "withdrawable_usd": 1316611.688861,
+   "margin_ratio": 0.08446995844203974,
+   "observed_at": "2026-12-21T19:11:57Z"
+  },
+  {
+   "venue": "binance",
+   "account": "Liquidity Fund",
+   "margin_cash_pull_usd": 198869.15722713925,
+   "margin_cash_add_usd": 0.0,
+   "withdrawable_usd": 120447.70885178,
+   "margin_ratio": 0.006593764764390588,
+   "observed_at": "2026-12-21T19:11:57Z"
+  }
+ ]
+}

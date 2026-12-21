@@ -555,19 +555,21 @@ def plan_exchange(rb, st, a, key, d, o):
         return
     A = ceil_to(A_exact, 1000)
     where = f" into the **isolated margin of {a['isolated_market']}**" if a.get("isolated_market") else ""
-    o(f"## ➡️ Deposit **{usd(A)} USDC** on {ex['name']}{where}")
+    accepts = ["USDC", "USDT"] if key == "binance" else ["USDC"]
+    used, short_by, backups = source_cash(rb, st, A, "pump", ex["wallet"], ex["deposit_chain"], accepts,
+                                          exclude_exchange=key, tltv=d)
+    # Name the token that actually gets sent (Binance takes USDC or USDT; anything else arrives as USDC).
+    token = "/".join(sorted({p.token if p.token in accepts else "USDC" for p in used if p.take > 0})) or "USDC"
+    o(f"## ➡️ Deposit **{usd(A)} {token}** on {ex['name']}{where}")
     if a.get("margin_ratio"):
         o(f"_Margin ratio {a['margin_ratio']:.2%}; the bot asks for {usd(A_exact)} (rounded up)._")
     if a.get("liq_price"):
         o(f"_Mark {a['mark']} · liquidation {a['liq_price']}._")
     o()
-    accepts = ["USDC", "USDT"] if key == "binance" else ["USDC"]
-    used, short_by, backups = source_cash(rb, st, A, "pump", ex["wallet"], ex["deposit_chain"], accepts,
-                                          exclude_exchange=key, tltv=d)
     money_from(o, rb, used, ex["wallet"], ex["deposit_chain"], accepts)
     state_note(o, st)
     if ex["wallet"] == "ANY":
-        o.section(f"Have {usd(A)} USDC (or USDT) on {rb.chain(ex['deposit_chain'])} in a ForDefi wallet")
+        o.section(f"Have {usd(A)} {token} on {rb.chain(ex['deposit_chain'])} in a ForDefi wallet")
     else:
         o.section(f"Get {usd(A)} USDC to {rb.wname(ex['wallet'])} on {rb.chain(ex['deposit_chain'])}")
     render_sources(o, rb, used, short_by, ex["wallet"], ex["deposit_chain"], accepts)
@@ -575,7 +577,7 @@ def plan_exchange(rb, st, a, key, d, o):
     holder = (rb.wname(ex["wallet"]) if ex["wallet"] != "ANY"
               else (" / ".join(sorted({rb.wname(p.wallet) for p in used})) or "the wallet that holds it"))
     o.steps(f"Deposit {usd(A)}", fmt_steps(ex["steps"]["deposit"], link=ex["link"], wallet=holder, amount=usd(A),
-                                           fordefi=rb.links["fordefi"]))
+                                           fordefi=rb.links["fordefi"], token=token))
     if a.get("isolated_market"):
         o.steps(f"Move it into the isolated margin of {a['isolated_market']}",
                 fmt_steps(ex["steps"]["isolated"], market=a["isolated_market"], amount=usd(A)))

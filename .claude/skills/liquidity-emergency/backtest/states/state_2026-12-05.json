@@ -1,0 +1,76 @@
+{
+ "as_of": "wallets/vaults PMS snapshot 2026-12-05 00:00 UTC; exchanges: no data",
+ "prices": {
+  "WBTC": 45266.99999999999,
+  "wstETH": 1768.430134644774
+ },
+ "cash": [
+  {
+   "wallet": "FD1",
+   "chain": "arb",
+   "symbol": "USDC",
+   "amount": 1499999.61
+  },
+  {
+   "wallet": "FD1",
+   "chain": "eth",
+   "symbol": "USDC",
+   "amount": 800232.13
+  },
+  {
+   "wallet": "FD1",
+   "chain": "eth",
+   "symbol": "USDT",
+   "amount": 400254.33
+  }
+ ],
+ "wsteth_idle": [],
+ "vaults": [
+  {
+   "id": "aerie",
+   "wallet": "FD2",
+   "usd": 1020611.35
+  },
+  {
+   "id": "uni_usdc_usdg",
+   "wallet": "FD1",
+   "usd": 251016.53
+  },
+  {
+   "id": "venice",
+   "wallet": "INFLOWS",
+   "usd": 1502905.72
+  }
+ ],
+ "exchanges": {},
+ "levered": {
+  "wld_wbtc": {
+   "collateral_usd": 1223277.3012,
+   "collateral_units": 27.0236,
+   "debt_usd": 700943.4196,
+   "health_rate": 1.503573,
+   "position_name": "Lending"
+  },
+  "midnight_wsteth": {
+   "collateral_usd": 5257817.958,
+   "collateral_units": 2973.1556,
+   "debt_usd": 3673416.8391,
+   "health_rate": 1.225133,
+   "position_name": "Lending"
+  },
+  "aave_wsteth": {
+   "collateral_usd": 4686339.8568,
+   "collateral_units": 2650.0,
+   "debt_usd": 2980078.2859,
+   "health_rate": 1.298171,
+   "position_name": "Lending"
+  },
+  "spark_wsteth": {
+   "collateral_usd": 2511651.8042,
+   "collateral_units": 1420.272,
+   "debt_usd": 1582203.0931,
+   "health_rate": 1.332563,
+   "position_name": "Lending"
+  }
+ }
+}
