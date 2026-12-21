@@ -132,7 +132,8 @@ name. He gives the context; you do the rest, in this order.
 7. **Reply in a few lines:**
    - what you added, by its name: wallet, chain, link, threshold or token
    - the test results
-   - the zip
+   - the zip. It is always called "Liquidity Fund Emergency Top-up Instructions.zip"; never
+     rename it.
    - then add, in the person's language: "Upload this zip in Claude → Customize → Skills, in
      place of liquidity-emergency. Until you do, other chats and other people still use the old
      version."

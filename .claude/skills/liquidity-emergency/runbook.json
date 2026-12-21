@@ -1,5 +1,5 @@
 {
-  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 19:34 UTC: names as in the portfolio sheet and Notion)",
+  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 20:12 UTC: zip always named Liquidity Fund Emergency Top-up Instructions.zip)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,
@@ -363,6 +363,10 @@
     {
       "when": "2026-12-21 19:34 UTC",
       "what": "names as in the portfolio sheet and Notion"
+    },
+    {
+      "when": "2026-12-21 20:12 UTC",
+      "what": "zip always named Liquidity Fund Emergency Top-up Instructions.zip"
     }
   ],
   "step_templates": {

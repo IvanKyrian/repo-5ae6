@@ -6,7 +6,8 @@
 1. Runs check_runbook.py and backtest/check_corpus.py. If either fails, nothing is packed.
 2. Stamps runbook.json: skill_version gets the update time and the note, and the note is added
    to changelog. Every plan prints that stamp at the bottom, so you can see which upload is live.
-3. Writes <out>/liquidity-emergency-<YYYYMMDD-HHMM>.zip with the folder liquidity-emergency/ inside.
+3. Writes <out>/"Liquidity Fund Emergency Top-up Instructions.zip" (always that name) with the
+   folder liquidity-emergency/ inside.
 """
 import argparse, datetime, json, os, subprocess, sys, zipfile
 
@@ -38,7 +39,10 @@ json.dump(rb, open(p, "w"), indent=2, ensure_ascii=False)
 open(p, "a").write("\n")
 
 os.makedirs(args.out, exist_ok=True)
-zp = os.path.join(args.out, f"liquidity-emergency-{now:%Y%m%d-%H%M}.zip")
+ZIP_NAME = "Liquidity Fund Emergency Top-up Instructions.zip"  # always the same name; the date is inside
+zp = os.path.join(args.out, ZIP_NAME)
+if os.path.exists(zp):
+    os.remove(zp)
 with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
     for f in FILES:
         z.write(os.path.join(HERE, f), "liquidity-emergency/" + f)
