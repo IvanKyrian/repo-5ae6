@@ -83,8 +83,7 @@ def main():
         amt = float(g(r, "amount", default=0) or 0)
         val = float(g(r, "usd", "usd_value", default=0) or 0)
         prot = g(r, "protocol", "protocol_name")
-        if g(r, "snapshot_date"):
-            dates.add(g(r, "snapshot_date"))
+        sd = g(r, "snapshot_date")
         if g(r, "price") and sym in ("wstETH", "WBTC"):
             prices[sym] = float(g(r, "price"))
         # levered positions
@@ -103,6 +102,7 @@ def main():
                 if g(r, "position_name"):
                     s["position_name"] = g(r, "position_name")
                 hit = True
+                dates.add(sd) if sd else None
                 break
         if hit:
             continue
@@ -112,6 +112,7 @@ def main():
                 k = (v["id"], wk)
                 vaults[k] = vaults.get(k, 0.0) + val
                 hit = True
+                dates.add(sd) if sd else None
                 break
         if hit:
             continue
@@ -120,6 +121,7 @@ def main():
             if sym in stables:
                 k = (wk, chain, sym)
                 cash[k] = cash.get(k, 0.0) + amt
+                dates.add(sd) if sd else None
             elif sym == "wstETH":
                 wst_idle.append({"wallet": wk, "chain": chain, "amount": amt})
 
