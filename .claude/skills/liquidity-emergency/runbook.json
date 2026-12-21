@@ -1,5 +1,5 @@
 {
-  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 20:17 UTC: backtest report with every answer; Midnight wording)",
+  "skill_version": "liquidity-emergency v3.2 (updated 2026-12-21 21:27 UTC: Midnight: never take wstETH from AAVE or Spark when it is at HF below 1)",
   "_comment": "Single source of truth for the Liquidity Fund emergency runbook. Positions, wallets, links and steps live here; plan.py only does the maths and the ordering. Edit this file when a position, wallet or link changes.",
   "fund": "Liquidity Fund",
   "target_distance_to_liquidation": 0.2,
@@ -371,6 +371,10 @@
     {
       "when": "2026-12-21 20:17 UTC",
       "what": "backtest report with every answer; Midnight wording"
+    },
+    {
+      "when": "2026-12-21 21:27 UTC",
+      "what": "Midnight: never take wstETH from AAVE or Spark when it is at HF below 1"
     }
   ],
   "step_templates": {

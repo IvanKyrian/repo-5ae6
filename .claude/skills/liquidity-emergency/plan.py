@@ -482,7 +482,7 @@ def plan_midnight(rb, st, a, key, d, o):
     o()
     idle = sum(r["amount"] for r in st.get("wsteth_idle", []) if r["wallet"] == lp["wallet"])
     need = max(0, units - math.floor(idle))
-    options = []
+    options, skipped = [], []
     for sk in lp["wsteth_sources"]:
         s = st.get("levered", {}).get(sk)
         if not s:
@@ -490,14 +490,20 @@ def plan_midnight(rb, st, a, key, d, o):
         slp = rb.levered[sk]
         s_t = slp["lt"] * (1 - d)
         cu, du = s["collateral_units"], s["debt_usd"]
+        hf_now = cu * px * slp["lt"] / du if du > 0 else float("inf")
+        if hf_now < 1:  # already liquidatable: never take wstETH from it
+            skipped.append(f"{slp['name']} is at HF {hf_now:.2f}, it can be liquidated")
+            continue
         if cu < need:
+            skipped.append(f"{slp['name']} only has {cu:,.0f} wstETH")
             continue
         R = max(0.0, du - (cu - need) * px * s_t)
         hf_after = ((cu - need) * px * slp["lt"]) / max(du - ceil_to(R, 1000), 1.0)
         options.append({"R": ceil_to(R, 1000) if R > 0 else 0, "key": sk, "hf_after": hf_after})
     options.sort(key=lambda x: (x["R"], -x["hf_after"]))
     if need > 0 and not options:
-        o(f"⚠️ Neither Aave nor Spark can release {need} wstETH. Call {rb.d['escalate_to']}.")
+        o(f"⚠️ Neither AAVE nor Spark can give {need} wstETH ({'; '.join(skipped) or 'no balances'}). "
+          f"Call {rb.d['escalate_to']}.")
         return
     used, backups = [], []
     if need > 0:
