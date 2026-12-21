@@ -46,8 +46,12 @@ Paths are relative to this skill's folder. Use a scratch folder for the files (c
 
 ## When the person comes back
 
-- **"Step X failed" or "the money isn't there":** tell them to use the next line in **Backups**.
-  If they tell you a new balance, run steps 2–5 again.
+- **"Step X failed" or "the money isn't there":** do not tell them to add up Backups by hand.
+  Make a new plan instead:
+  1. In `$T/state.json`, set that source to 0. That source is its `cash` amount, its `vaults` usd
+     or its `exchanges` can_pull. If they told you the real balance, use that number instead.
+  2. Run step 5 again.
+  3. Paste the new plan, and say in one line which source you set to 0.
 - **A new alert arrives** (also after acting): run everything again with the new alert.
 - **"Done":** ask them for the health factor or margin ratio they see now. If it is at or above
   the target, close.
