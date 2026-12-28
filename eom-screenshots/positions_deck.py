@@ -18,7 +18,7 @@ def shot(title,sub,f,url,crop=None,note=''):
     k=min(692/im.width,346/im.height); w,h=im.width*k,im.height*k; s.shapes.add_picture(g,Pt((720-w)/2),Pt(32+(346-h)/2),Pt(w),Pt(h)); p=box(s,14,383,692,16); run(p,url,7,url,c=G); run(p,f'   ·   captured {time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime(os.path.getmtime(D+'/'+f)))} UTC{note}',7,c=G)
 def table(r):
     s=P.slides.add_slide(blank); p=box(s,14,8,692,24); run(p,f"{r['token']} staking",18,b=True); run(p,f"   {r['pool']}   ·   block {r['block']}   ·   {r['time']} UTC",9,c=(89,89,89))
-    rows=[('Stake',d['time'],d['amount'],'transaction',d['url']) for d in r['deposits']]+[('Total staked','',r['principal'],'',None),('Staking rewards','since first stake above',r['rewards'],'',None),('Balance at 14:00',f"{r['time']}",r['total'],'pool contract' if r['proof_url'] else 'validator contract',r['proof_url'] or r['pool_url']),('Balance at previous EOM',r['prev_time'],r['prev'],'',None),('Rewards since previous EOM','',r['rewards_period'],'',None)]
+    rows=[('Stake',d['time'],d['amount'],'transaction',d['url']) for d in r['deposits']]+[('Total staked','',r['principal'],'',None),('Staking rewards','since first stake above',r['rewards'],'',None),('Balance at this close',f"{r['time']}",r['total'],'pool contract' if r['proof_url'] else 'validator contract',r['proof_url'] or r['pool_url']),('Balance at previous EOM',r['prev_time'],r['prev'],'',None),('Rewards since previous EOM','',r['rewards_period'],'',None)]
     W=[190,170,190,130]; T=s.shapes.add_table(len(rows)+1,4,Pt(20),Pt(48),Pt(680),Pt(25*(len(rows)+1))).table
     for j,w in enumerate(W): T.columns[j].width=Pt(w)
     for i in range(len(rows)+1):
