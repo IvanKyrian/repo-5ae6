@@ -1,0 +1,22 @@
+{
+ "wallets": [
+  [
+   "Wallet A",
+   "0x0000000000000000000000000000000000000000"
+  ]
+ ],
+ "main_wallet": "0x0000000000000000000000000000000000000000",
+ "main_wallet_label": "Wallet A",
+ "ton_wallet": "UQ...",
+ "ton_wallet_raw": "0:...",
+ "ton_pool_raw": "0:...",
+ "near_wallet": "...",
+ "near_validator": "pool.poolv1.near",
+ "pages": [
+  [
+   "Wallet A (Jupiter)",
+   "https://jup.ag/portfolio/<wallet>/positions",
+   "Holdings \\$[\\d.,]+"
+  ]
+ ]
+}
