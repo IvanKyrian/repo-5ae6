@@ -18,5 +18,6 @@
    "https://jup.ag/portfolio/<wallet>/positions",
    "Holdings \\$[\\d.,]+"
   ]
- ]
+ ],
+ "lighter_account": "0"
 }

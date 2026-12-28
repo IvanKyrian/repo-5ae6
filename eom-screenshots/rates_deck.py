@@ -6,14 +6,14 @@ from pptx.util import Pt
 from pptx.enum.text import PP_ALIGN,MSO_ANCHOR
 from pptx.dml.color import RGBColor
 R=json.load(open(sys.argv[1])); cap={c['token']:c for c in json.load(open(sys.argv[2]+'/cap.json'))}
-P=Presentation(); P.slide_width=Pt(720); P.slide_height=Pt(405); blank=P.slide_layouts[6]
+P=Presentation(sys.argv[3]) if os.path.exists(sys.argv[3]) else Presentation(); P.slide_width=Pt(720); P.slide_height=Pt(405); blank=P.slide_layouts[6]
 def run(p,t,sz,url=None,b=False,c=(0,0,0)):
     u=p.add_run(); u.text=t; u.font.size=Pt(sz); u.font.name='Arial'; u.font.bold=b; u.font.color.rgb=RGBColor(*c)
     if url: u.hyperlink.address=url
 def box(s,x,y,w,h,al=PP_ALIGN.LEFT):
     f=s.shapes.add_textbox(Pt(x),Pt(y),Pt(w),Pt(h)).text_frame; f.word_wrap=True; f.paragraphs[0].alignment=al; return f.paragraphs[0]
 s=P.slides.add_slide(blank); run(box(s,20,160,680,60,PP_ALIGN.CENTER),'Exchange Rates',40); run(box(s,20,215,680,30,PP_ALIGN.CENTER),sys.argv[4],16,c=(89,89,89))
-s=P.slides.add_slide(blank); run(box(s,20,12,680,28),'Exchange rates at 14:00 London',18,b=True); W=[52,118,62,150,150,148]; H=['Token','Rate','Block','Block time (UTC)','Source','Proof at that block']
+s=P.slides.add_slide(blank); run(box(s,20,12,680,28),'Exchange rates',18,b=True); W=[52,118,62,150,150,148]; H=['Token','Rate','Block','Block time (UTC)','Source','Proof at that block']
 T=s.shapes.add_table(len(R)+1,6,Pt(20),Pt(46),Pt(680),Pt(27*(len(R)+1))).table
 def proof(r):
     if r.get('tx_url'): return [('Update transaction',r['tx_url'])]

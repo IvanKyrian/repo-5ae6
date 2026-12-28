@@ -1,12 +1,12 @@
-"""Slides de SNX, stXTZ, GRAM y NEAR. Uso: positions_deck.py stake.json capdir salida.pptx 'fecha' 'hora capturas'"""
-import json,sys,os
+"""Slides de SNX, stXTZ, GRAM y NEAR. Uso: positions_deck.py stake.json capdir salida.pptx 'fecha'"""
+import json,sys,os,time
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Pt
 from pptx.enum.text import PP_ALIGN,MSO_ANCHOR
 from pptx.dml.color import RGBColor
-R=json.load(open(sys.argv[1])); D=sys.argv[2]; when=sys.argv[5]
-P=Presentation(); P.slide_width=Pt(720); P.slide_height=Pt(405); blank=P.slide_layouts[6]; G=(110,110,110)
+R=json.load(open(sys.argv[1])); D=sys.argv[2]
+P=Presentation(sys.argv[3]) if os.path.exists(sys.argv[3]) else Presentation(); P.slide_width=Pt(720); P.slide_height=Pt(405); blank=P.slide_layouts[6]; G=(110,110,110)
 def run(p,t,sz,url=None,b=False,c=(0,0,0)):
     u=p.add_run(); u.text=t; u.font.size=Pt(sz); u.font.name='Arial'; u.font.bold=b; u.font.color.rgb=RGBColor(*c)
     if url: u.hyperlink.address=url
@@ -15,7 +15,7 @@ def box(s,x,y,w,h,al=PP_ALIGN.LEFT):
 def shot(title,sub,f,url,crop=None,note=''):
     s=P.slides.add_slide(blank); p=box(s,14,6,692,22); run(p,title,14,b=True); run(p,'   '+sub,9,c=(89,89,89)); g=D+'/'+f; im=Image.open(g).convert('RGB')
     if crop: im=im.crop(crop); g=D+'/_c_'+f; im.save(g)
-    k=min(692/im.width,346/im.height); w,h=im.width*k,im.height*k; s.shapes.add_picture(g,Pt((720-w)/2),Pt(32+(346-h)/2),Pt(w),Pt(h)); p=box(s,14,383,692,16); run(p,url,7,url,c=G); run(p,f'   ·   captured {when} UTC{note}',7,c=G)
+    k=min(692/im.width,346/im.height); w,h=im.width*k,im.height*k; s.shapes.add_picture(g,Pt((720-w)/2),Pt(32+(346-h)/2),Pt(w),Pt(h)); p=box(s,14,383,692,16); run(p,url,7,url,c=G); run(p,f'   ·   captured {time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime(os.path.getmtime(D+'/'+f)))} UTC{note}',7,c=G)
 def table(r):
     s=P.slides.add_slide(blank); p=box(s,14,8,692,24); run(p,f"{r['token']} staking",18,b=True); run(p,f"   {r['pool']}   ·   block {r['block']}   ·   {r['time']} UTC",9,c=(89,89,89))
     rows=[('Stake',d['time'],d['amount'],'transaction',d['url']) for d in r['deposits']]+[('Total staked','',r['principal'],'',None),('Staking rewards','since first stake above',r['rewards'],'',None),('Balance at 14:00',f"{r['time']}",r['total'],'pool contract' if r['proof_url'] else 'validator contract',r['proof_url'] or r['pool_url']),('Balance at previous EOM',r['prev_time'],r['prev'],'',None),('Rewards since previous EOM','',r['rewards_period'],'',None)]

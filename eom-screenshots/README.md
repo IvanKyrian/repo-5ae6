@@ -12,46 +12,24 @@ Genera las capturas y tablas de cierre: wallets en DeBank, exchange rates, SNX, 
 
 ## Uso
 
-DeBank y las webs enseñan datos en vivo: las capturas se lanzan a las 14:00 de Londres del último día del mes. Las horas de los comandos van en UTC.
+Un solo comando, lanzado unos minutos antes. Espera a la hora, captura y monta la presentación. Las horas van en UTC; la segunda es la del cierre anterior:
 
 ```bash
-mkdir -p out/debank out/rates out/pos
+./run_at.sh 2026-12-31T14:00:00 2026-11-30T14:00:00 out/dic "31 Dec 2026, 14:00 London"
 ```
 
-A las 14:00, en paralelo (algo más de un minuto):
+1. En el segundo 0: Hyperliquid y Lighter, leídos de sus APIs y con captura de la web unos segundos después (`exact_capture.js`).
+2. Justo después: DeBank, exchange rates, SNX, stXTZ, GRAM y las páginas de `config.json`.
+3. Al final monta `Class A&B Screenshots.pptx` en la carpeta de salida. Cada slide lleva su hora real de captura.
 
-```bash
-node debank_capture.js out/debank & node rates_capture.js out/rates & node positions_capture.js out/pos & node pages_capture.js out/pos & wait
-```
-
-Justo después, los valores en el bloque de las 14:00. La segunda fecha de `stake_at.py` es el cierre anterior:
-
-```bash
-python3 rates_at.py 2026-12-31T14:00:00 out/rates.json
-```
-
-```bash
-python3 stake_at.py 2026-12-31T14:00:00 2026-11-30T14:00:00 out/stake.json
-```
-
-Y las presentaciones:
-
-```bash
-python3 debank_deck.py out/debank out/debank.pptx "31 Dec 2026, 14:00 London"
-```
-
-```bash
-python3 rates_deck.py out/rates.json out/rates out/rates.pptx "31 Dec 2026, 14:00 London"
-```
-
-```bash
-python3 positions_deck.py out/stake.json out/pos out/positions.pptx "31 Dec 2026, 14:00 London" "2026-12-31 14:00"
-```
+Cada script se puede lanzar suelto; la primera línea de cada uno dice cómo. `pages_capture.js` y `debank_capture.js` aceptan una lista de números para repetir solo algunas páginas o wallets.
 
 `check_rewards.py` lista lo pendiente en Merkl y el rFLR de SparkDEX, para compararlo con DeBank.
 
 ## A tener en cuenta
 
+- No abras las wallets en DeBank durante la hora anterior. DeBank refresca los protocolos al abrir solo si sus datos son viejos: con 57 minutos lo hizo y con 21 no. La antigüedad sale al pie de cada slide.
+- No hay que pulsar el botón de actualizar de DeBank: lanza cientos de peticiones por wallet y se atascan.
 - `rates_at.py` hay que lanzarlo el mismo día: ONyc y kHYPE se leen en el momento, porque sus nodos no dan valores pasados. La tabla anota la hora real de lectura.
 - La captura de SNX solo entrega la dirección pública a la web. No firma nada.
 - Lo que pide login o bloquea navegadores automáticos sigue siendo manual. NEAR sale en tabla, sin captura.
