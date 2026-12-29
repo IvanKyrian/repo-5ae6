@@ -1,12 +1,12 @@
 # Capturas de fin de mes
 
-Genera las capturas y tablas de cierre: wallets en DeBank, exchange rates, SNX, stXTZ, staking de GRAM y NEAR, y las páginas que se listen en `config.json` (Jupiter, Lighter, Merkl).
+Genera las capturas y tablas de cierre: wallets en DeBank, exchange rates, SNX, stXTZ, staking de GRAM y NEAR, Starknet (Ekubo), CRV sin reclamar, y las páginas que se listen en `config.json` (Jupiter, Merkl, Bitcoin).
 
 **Este repo es público.** Las direcciones y enlaces de cada wallet van en `config.json`, que git ignora. No lo subas. El formato está en `config.example.json`.
 
 ## Requisitos
 
-- Node con `playwright` y Chromium. Python 3 con `python-pptx`, `pillow`, `numpy` y `pycryptodome`.
+- Node con `playwright` y Chromium. Python 3 con `python-pptx`, `pillow`, `numpy`, `pycryptodome`, `imagequant` y `pyoxipng`.
 - `config.json` en esta carpeta.
 - Salida a internet a los dominios que usan los scripts.
 
@@ -20,7 +20,7 @@ Un solo comando, lanzado unos minutos antes. Espera a la hora, captura y monta l
 
 1. En el segundo 0: Hyperliquid y Lighter, leídos de sus APIs y con captura de la web unos segundos después (`exact_capture.js`).
 2. Justo después: DeBank, exchange rates, SNX, stXTZ, GRAM y las páginas de `config.json`.
-3. Al final monta `Class A&B Screenshots.pptx` en la carpeta de salida. Cada slide lleva su hora real de captura.
+3. Al final monta `Class A&B Screenshots.pptx` en la carpeta de salida, y `google.pptx`, la misma presentación por debajo de 7 MB para subirla a Google Slides (`to_google.py`).
 
 Cada script se puede lanzar suelto; la primera línea de cada uno dice cómo. `pages_capture.js` y `debank_capture.js` aceptan una lista de números para repetir solo algunas páginas o wallets.
 
@@ -28,8 +28,11 @@ Cada script se puede lanzar suelto; la primera línea de cada uno dice cómo. `p
 
 ## A tener en cuenta
 
-- No abras las wallets en DeBank durante la hora anterior. DeBank refresca los protocolos al abrir solo si sus datos son viejos: con 57 minutos lo hizo y con 21 no. La antigüedad sale al pie de cada slide.
+- DeBank guarda los datos de cada protocolo y, por defecto, solo los refresca al abrir si tienen más de una hora. `debank_capture.js` baja ese margen a 30 segundos en su propio navegador, espera a que termine y anota la antigüedad en `res.json` (`age`, en segundos). Si algo queda con más de 60 segundos, el log dice `DATOS VIEJOS`.
 - No hay que pulsar el botón de actualizar de DeBank: lanza cientos de peticiones por wallet y se atascan.
+- Google Slides reduce las imágenes a 2046 px de ancho. Por eso DeBank se captura a esa anchura: así no las reescala.
+- Los STRK de Ekubo son los asignados en la campaña; la API no dice si ya se reclamaron.
 - `rates_at.py` hay que lanzarlo el mismo día: ONyc y kHYPE se leen en el momento, porque sus nodos no dan valores pasados. La tabla anota la hora real de lectura.
 - La captura de SNX solo entrega la dirección pública a la web. No firma nada.
+- Las capturas de DeBank se comprueban al hacerlas (que no quede contenido en blanco) y `check_deck.py` repasa la presentación entera.
 - Lo que pide login o bloquea navegadores automáticos sigue siendo manual. NEAR sale en tabla, sin captura.

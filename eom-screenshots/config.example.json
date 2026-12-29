@@ -16,8 +16,21 @@
   [
    "Wallet A (Jupiter)",
    "https://jup.ag/portfolio/<wallet>/positions",
-   "Holdings \\$[\\d.,]+"
+   "Holdings \\$[\\d.,]+",
+   null,
+   820
   ]
  ],
- "lighter_account": "0"
+ "lighter_account": "0",
+ "curve_gauges": [
+  [
+   "Wallet 1",
+   "POOL",
+   "0x0000000000000000000000000000000000000000"
+  ]
+ ],
+ "starknet_wallet": "0x...",
+ "debank_first": [
+  "Wallet 1"
+ ]
 }

@@ -79,7 +79,8 @@ def near():
         seen.add(x['receipt_id'])
         if 'withdraw_all' in m or 'unstake_all' in m: dep=[]
         if 'deposit_and_stake' in m and x['receipt_outcome']['status']: dep.append(dict(time=iso(ts),amount=round(x['actions_agg']['deposit']/1e24,6),url='https://nearblocks.io/txns/'+x['transaction_hash']))
-    return dict(token='NEAR',wallet=N,wallet_url=f'https://nearblocks.io/address/{N}',pool=V,pool_url=f'https://nearblocks.io/address/{V}',proof_url=None,block=h,time=iso(t),total=s+u,pending=u,prev=s0+u0,prev_time=iso(t0),deposits=dep)
+    q=g(A,{'jsonrpc':'2.0','id':1,'method':'query','params':{'request_type':'view_account','block_id':h,'account_id':N}})['result']   # saldo liquido en el mismo bloque
+    return dict(token='NEAR',liquid=int(q['amount'])/1e24,wallet=N,wallet_url=f'https://nearblocks.io/address/{N}',pool=V,pool_url=f'https://nearblocks.io/address/{V}',proof_url=None,block=h,time=iso(t),total=s+u,pending=u,prev=s0+u0,prev_time=iso(t0),deposits=dep)
 out=[]
 with ThreadPoolExecutor(2) as ex:
     for k,f in [(f.__name__,ex.submit(f)) for f in (ton,near)]:

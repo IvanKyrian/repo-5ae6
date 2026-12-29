@@ -1,19 +1,31 @@
 // Captura cada wallet EVM en DeBank con todo desplegado. Uso: node debank_capture.js <outdir>
 const { chromium } = require('playwright'); const fs=require('fs');
-const out=process.argv[2]; const W=require('./config.json').wallets.map((w,i)=>[i,...w]).filter(w=>!process.argv[3]||process.argv[3].split(',').includes(String(w[0])));
-(async()=>{ const t0=Date.now(); const b=await chromium.launch(); const res=[]; const q=[...W];
-const w=async()=>{ let t; while(t=q.shift()){ const [i,label,a]=t; const s=Date.now(); const c=await b.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:2}); const p=await c.newPage(); const r={i,label,a};
+const C=require('./config.json'), FIRST=C.debank_first||[];   // las wallets grandes, primero
+const out=process.argv[2]; const W=C.wallets.map((w,i)=>[i,...w]).filter(w=>!process.argv[3]||process.argv[3].split(',').includes(String(w[0])));
+const SCALE=1.65;   // 1240 px utiles x 1,65 = 2046 px, el ancho maximo que conserva Google Slides
+// Preferencia de la web en este navegador: actualizar los protocolos de la wallet si tienen mas de 30 s (por defecto DeBank espera 1 hora).
+const F={snapshot_elapse:30,auto_refresh_strategy:'snapshot',manual_refresh_strategy:'snapshot',can_manual_refresh:true,can_load_24h_history:true}; const CFG={level:0,unavailable_chains:[],portfolio:{self:F,other:F},nft:{can_load:true},history:{can_load:true}};
+// Alto en px de la franja lisa con la que termina la imagen: si es grande, falta contenido.
+const gap=(pg,buf)=>pg.evaluate(async([d,k])=>{ const m=new Image(); m.src='data:image/png;base64,'+d; await m.decode(); const w=240,h=Math.round(m.height/4),c=new OffscreenCanvas(w,h).getContext('2d'); c.drawImage(m,0,0,w,h); const a=c.getImageData(0,0,w,h).data; let y=h-1;
+ for(;y>=0;y--){ let lo=255,hi=0; for(let x=0;x<w;x++){ const v=a[(y*w+x)*4+1]; if(v<lo) lo=v; if(v>hi) hi=v; } if(hi-lo>6) break; } return Math.round((h-1-y)*4/k); },[buf.toString('base64'),SCALE]);
+(async()=>{ const t0=Date.now(); const b=await chromium.launch(); const res=[]; let bad=0; const q=[...W].sort((x,y)=>FIRST.includes(y[1])-FIRST.includes(x[1]));
+const w=async()=>{ let t; while(t=q.shift()){ const [i,label,a]=t; const s=Date.now(); const c=await b.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:SCALE}); const p=await c.newPage(); const r={i,label,a}; const upd={}; const chk=await c.newPage();
+ await p.route('https://static.debank.com/api/config.json*',q=>q.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},contentType:'application/json',body:JSON.stringify({data:CFG})}));
+ p.on('response',async q=>{ const u=q.url(); if(!/api\.debank\.com\/portfolio\/(project_list|list)/.test(u)||q.request().method()!='GET') return; try{ const j=(await q.json()).data; const add=(id,x)=>{ if(x&&x.length) upd[id]=Math.min(...x.map(y=>y.update_at)); else delete upd[id]; }; if(/project_list/.test(u)) j.forEach(d=>add(d.id,d.portfolio_item_list)); else add(j.project.id,j.portfolio_list); }catch(e){} });
  try{ const g=await p.goto('https://debank.com/profile/'+a.toLowerCase(),{waitUntil:'domcontentloaded',timeout:20000}); r.http=g.status();
   await p.waitForFunction(()=>/Data updated/.test(document.body.innerText)&&(/USD Value/.test(document.body.innerText)||/No assets yet/.test(document.body.innerText)),null,{timeout:25000}).catch(()=>r.slow=true);
   await p.getByText('Reject',{exact:true}).click({timeout:3000}).catch(()=>{}); await p.waitForTimeout(2500);
-  // DeBank refresca solo al abrir si los datos son viejos: se espera a que acabe. No se pulsa su boton: lanza cientos de peticiones por wallet y se atascan.
-  await p.waitForFunction(()=>/Data updated/.test(document.body.innerText)&&!/Updating data/.test(document.body.innerText),null,{timeout:25000}).catch(()=>{r.stale=true}); await p.waitForTimeout(800);
+  const age=()=>{ const v=Object.values(upd); return v.length?Math.round(Date.now()/1000-Math.min(...v)):0; }; const idle=()=>p.waitForFunction(()=>/Data updated/.test(document.body.innerText)&&!/Updating data/.test(document.body.innerText),null,{timeout:30000}).catch(()=>{});
+  await idle(); if(age()>60){ await p.waitForTimeout(1500); await idle(); } r.age=age(); r.stale=r.age>60; await p.waitForTimeout(700);
   const cnt=()=>p.evaluate(()=>[document.querySelectorAll('[class*="Project_project_"]').length,document.querySelectorAll('[class*="TokenWallet_container"] [class*="db-table-row"],[class*="TokenWallet_container"] [class*="row"]').length].join('/')); const c0=await cnt();
  for(const q of ['[class*="Portfolio_toggleCentiBtn"]','[class*="TokenWallet_showAll"] span']){ const l=p.locator(q).first(); if(await l.count()) await l.evaluate(e=>e.click(),null,{timeout:2500}).catch(()=>{}); await p.waitForTimeout(900);} r.showall=c0+' -> '+await cnt(); await p.waitForTimeout(800);
+  // La ventana pasa a medir lo que la pagina: con fullPage, si la maquina va cargada, Chromium deja en blanco lo que no estaba a la vista.
+  const H=await p.evaluate(()=>document.documentElement.scrollHeight); await p.setViewportSize({width:1440,height:H}); await p.waitForTimeout(700);
   r.info=await p.evaluate(()=>{const T=document.body.innerText; const y=e=>{const b=e.getBoundingClientRect();return{x:b.x,y:b.y+scrollY,w:b.width,h:b.height,c:String(e.className).slice(0,60),t:e.innerText.replace(/\s+/g,' ')}};
-   return {total:(T.match(/\n\$[\d,]+/)||[''])[0].trim(),upd:(T.match(/Data updated\s*([^\n]*)/)||[])[1],sec:[...document.querySelectorAll('[class*="TokenWallet_container"],[class*="Project_project_"],[class*="Project_project"]')].map(y),H:document.documentElement.scrollHeight}});
+   return {text:T,total:(T.match(/\n\$[\d,]+/)||[''])[0].trim(),upd:(T.match(/Data updated\s*([^\n]*)/)||[])[1],sec:[...document.querySelectorAll('[class*="TokenWallet_container"],[class*="Project_project_"],[class*="Project_project"]')].map(y),H:document.documentElement.scrollHeight}});
   r.failed=await p.evaluate(()=>/Failed to load some protocols/.test(document.body.innerText)); r.time=new Date().toISOString().slice(0,19).replace('T',' ');
-  await p.screenshot({path:`${out}/w${String(i).padStart(2,'0')}.png`,fullPage:true,timeout:15000}); }catch(e){r.err=e.message.split('\n')[0]}
+  const f=`${out}/w${String(i).padStart(2,'0')}.png`; for(let k=0;k<4;k++){ await p.evaluate(()=>new Promise(o=>requestAnimationFrame(()=>requestAnimationFrame(o)))); const img=await p.screenshot({path:f,timeout:20000}); r.gap=await gap(chk,img); r.blank=r.gap>250; if(!r.blank) break; await p.waitForTimeout(1200); }
+ }catch(e){r.err=e.message.split('\n')[0]}
  r.ms=Date.now()-s; res.push(r); await c.close(); } };
 await Promise.all([w(),w(),w(),w(),w()]); await b.close(); res.sort((a,b)=>a.i-b.i); fs.writeFileSync(out+'/res.json',JSON.stringify(res,null,1));
-for(const r of res) console.log(r.i,r.label||'-',r.http,r.err||'',r.slow?'SLOW':'',r.stale?'SIN TERMINAR DE ACTUALIZAR':'',r.failed?'PROTOCOLOS SIN CARGAR':'',r.info&&r.info.total,'| upd',r.info&&r.info.upd,'| sec',r.info&&r.info.sec.length,'H',r.info&&r.info.H,'showall',r.showall,(r.info?r.info.sec.filter(x=>/^Merkl/.test(x.t)).map(x=>x.t.slice(0,14)+x.t.slice(41,75)).join(' ; '):'')); console.log('total s',(Date.now()-t0)/1000);  })();
+for(const r of res) console.log(r.i,r.label||'-',r.http,r.err||'',r.slow?'SLOW':'',r.stale?'DATOS VIEJOS':'',r.blank?'CAPTURA EN BLANCO':'',r.failed?'PROTOCOLOS SIN CARGAR':'',r.info&&r.info.total,'| edad datos',r.age+'s','| hueco',r.gap,'| sec',r.info&&r.info.sec.length,'H',r.info&&r.info.H,'showall',r.showall,(r.info?r.info.sec.filter(x=>/^Merkl/.test(x.t)).map(x=>x.t.slice(0,14)+x.t.slice(41,75)).join(' ; '):'')); console.log('total s',(Date.now()-t0)/1000); if(res.some(r=>r.err||r.stale||r.failed||r.blank)) process.exitCode=1;  })();

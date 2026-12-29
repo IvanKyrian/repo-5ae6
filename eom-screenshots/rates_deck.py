@@ -40,7 +40,7 @@ for r in R:
     if r['token'] not in cap or not os.path.exists(f): continue
     s=P.slides.add_slide(blank); p=box(s,14,6,692,22); run(p,f"{r['token']}  {r['value']:.9f} {r['unit']}",14,b=True); run(p,f"   block {r['block']} · {r['time']} UTC",9,c=(89,89,89))
     im=Image.open(f); k=min(692/im.width,346/im.height); w,h=im.width*k,im.height*k; s.shapes.add_picture(f,Pt((720-w)/2),Pt(32+(346-h)/2),Pt(w),Pt(h))
-    p=box(s,14,383,692,16); run(p,r['source_url'],7,r['source_url'],c=(110,110,110)); run(p,f"   ·   captured {cap[r['token']]['time']} UTC",7,c=(110,110,110))
+    p=box(s,14,383,692,16); run(p,r['source_url'],7,r['source_url'],c=(110,110,110)); run(p,f"   ·   captured {cap[r['token']]['time'][:16]} UTC",7,c=(110,110,110))
 P.save(sys.argv[3])
 for r in R:
     c=cap.get(r['token'],{}).get('screen'); print(r['token'],'pantalla',c,'dif', '%.1e'%abs(c/r['value']-1) if c else 'sin captura')

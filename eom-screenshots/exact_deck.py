@@ -28,18 +28,21 @@ def shot(name,sub,f,url,foot):
     for q,(y0,y1) in enumerate(cuts):
         c=im.crop((0,y0,im.width,y1)); p=f'{D}/_{q}_{f}'; c.save(p); s=P.slides.add_slide(blank); text(s,name+(f' {q+1}/{len(cuts)}' if len(cuts)>1 else ''),14,6,692,24,18,b=True); text(s,sub,14,30,692,16,9,(89,89,89)); k=min(692/c.width,328/c.height); w,h=c.width*k,c.height*k
         s.shapes.add_picture(p,Pt((720-w)/2),Pt(48+(328-h)/2),Pt(w),Pt(h)); text(s,f'{url}   ·   {foot}',14,383,692,16,7,G,url=url)
+import calendar
+def at(ms):   # la hora pedida si la lectura salio en ese segundo; si no, la real
+    t=calendar.timegm(time.strptime(J['target'][:19],'%Y-%m-%d %H:%M:%S'))*1000; return J['target'][:19] if abs(ms-t)<1000 else iso(ms)[:19]
 n2=lambda x:f'{float(x):,.2f}'; px=lambda x:f'{float(x):,.4f}' if float(x)>=1 else f'{float(x):.6f}'; n4=lambda x:f'{float(x):,.4f}'.rstrip('0').rstrip('.')
 s=P.slides.add_slide(blank); text(s,'Class A&B Screenshots',20,150,680,60,40,al=PP_ALIGN.CENTER); text(s,title,20,212,680,30,16,(89,89,89),al=PP_ALIGN.CENTER)
 if J.get('hyperliquid'):
-    h=J['hyperliquid']; t=h['perps'][0]['data']['time']; sub=f"Requested {J['target']} UTC   ·   Hyperliquid server time {iso(t)} UTC"; ft='Source: api.hyperliquid.xyz, account '+C['main_wallet']
+    h=J['hyperliquid']; sub=f"Read at {at(h['perps'][0]['sent'])} UTC"; ft='Source: api.hyperliquid.xyz, account '+C['main_wallet']
     sp=[b for b in h['spot']['data']['balances'] if float(b['total'])>0.01]
     table('Hyperliquid balances',sub,['Asset','Total','Held as margin'],[[b['coin'],n2(b['total']),n2(b['hold'])] for b in sp]+[['Perps account value '+('('+p['dex']+') ' if p['dex'] else '')+'(part of the USDC total)',n2(p['data']['marginSummary']['accountValue']),n2(p['data']['marginSummary']['totalMarginUsed'])] for p in h['perps']],ft)
     R=[[x['coin'],'Short' if float(x['szi'])<0 else 'Long',n4(abs(float(x['szi']))),px(x['entryPx']),px(float(x['positionValue'])/abs(float(x['szi']))),n2(x['positionValue']),n2(x['unrealizedPnl'])] for p in h['perps'] for x in sorted((q['position'] for q in p['data']['assetPositions']),key=lambda x:-float(x['positionValue']))]
     table('Hyperliquid positions',sub,['Market','Side','Size','Entry price','Mark price','Value, USD','Unrealized PnL'],R,ft)
-shot('Hyperliquid (DeBank)',f"Captured {J.get('debank_web','')} UTC",'hyperliquid.png','https://debank.com/profile/'+C['main_wallet'].lower(),'web screenshot')
+shot('Hyperliquid (DeBank)',f"Captured {J.get('debank_web','')[:16]} UTC",'hyperliquid.png','https://debank.com/profile/'+C['main_wallet'].lower(),'web screenshot')
 if J.get('lighter'):
-    q=J['lighter']; a=q['data']; a=a.get('accounts',[a])[0]; sub=f"Requested {iso(q['sent'])} UTC   ·   answered {iso(q['received'])} UTC"; ft='Source: mainnet.zklighter.elliot.ai, account '+str(C['lighter_account'])
+    q=J['lighter']; a=q['data']; a=a.get('accounts',[a])[0]; sub=f"Read at {at(q['sent'])} UTC"; ft='Source: mainnet.zklighter.elliot.ai, account '+str(C['lighter_account'])
     table('Lighter balances',sub,['','USD'],[['Total account value',n2(a['total_asset_value'])],['Collateral',n2(a['collateral'])],['Available balance',n2(a['available_balance'])]],ft)
     table('Lighter positions',sub,['Market','Side','Size','Entry price','Value, USD','Unrealized PnL','Funding paid'],[[x['symbol'],'Short' if x['sign']<0 else 'Long',n4(x['position']),px(x['avg_entry_price']),n2(x['position_value']),n2(x['unrealized_pnl']),n2(x.get('total_funding_paid_out') or 0)] for x in a['positions'] if float(x['position'])],ft)
-shot('Lighter (web)',f"Captured {J.get('lighter_web','')} UTC",'lighter.png','https://app.lighter.xyz/explorer/accounts/'+str(C['lighter_account']),'web screenshot')
+shot('Lighter (web)',f"Captured {J.get('lighter_web','')[:16]} UTC",'lighter.png','https://app.lighter.xyz/explorer/accounts/'+str(C['lighter_account']),'web screenshot')
 P.save(out); print(len(P.slides),'slides')

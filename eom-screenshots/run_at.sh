@@ -6,13 +6,15 @@ cd "$(dirname "$0")"; T=$1; PREV=$2; O=$3; TITLE=$4; mkdir -p "$O"/{exact,debank
 node exact_capture.js "$T" "$O/exact" > "$O/exact.log" 2>&1 & E=$!
 S=$(( $(date -u -d "$T" +%s) + 6 - $(date +%s) )); [ $S -gt 0 ] && sleep $S
 node debank_capture.js "$O/debank" > "$O/debank.log" 2>&1 & A=$!
-node rates_capture.js "$O/rates" > "$O/rates.log" 2>&1 & B=$!
-node positions_capture.js "$O/pos" > "$O/pos.log" 2>&1 & C=$!
+(node positions_capture.js "$O/pos" > "$O/pos.log" 2>&1; x=$?; node rates_capture.js "$O/rates" > "$O/rates.log" 2>&1 && exit $x) & C=$!
 node pages_capture.js "$O/pos" > "$O/pages.log" 2>&1 & D=$!
-(sleep 20; python3 rates_at.py "$T" "$O/rates.json" > "$O/rates_at.log" 2>&1) & G=$!
+(sleep 20; python3 rates_at.py "$T" "$O/rates.json" > "$O/rates_at.log" 2>&1 && python3 crv_at.py "$O/rates.json" "$O/crv.json" > "$O/crv_at.log" 2>&1) & G=$!
 (sleep 20; python3 stake_at.py "$T" "$PREV" "$O/stake.json" > "$O/stake_at.log" 2>&1) & H=$!
-for x in "exact $E" "debank $A" "rates $B" "positions $C" "pages $D" "rates_at $G" "stake_at $H"; do set -- $x; wait $2 && echo "$1 ok" || echo "$1 FALLO"; done
+python3 starknet_at.py "$O/starknet.json" > "$O/starknet_at.log" 2>&1 & I=$!
+for x in "exact $E" "debank $A" "positions+rates $C" "pages $D" "rates_at+crv $G" "stake_at $H" "starknet $I"; do set -- $x; wait $2 && echo "$1 ok" || echo "$1 FALLO"; done
 echo "capturas listas $(date -u +%H:%M:%S)"
 python3 exact_deck.py "$O/exact" "$F" "$TITLE"; python3 debank_deck.py "$O/debank" "$F" "$TITLE"
 python3 rates_deck.py "$O/rates.json" "$O/rates" "$F" "$TITLE" | grep -c pantalla; python3 positions_deck.py "$O/stake.json" "$O/pos" "$F" "$TITLE"
+python3 check_deck.py "$F"
+python3 to_google.py "$F" "$O/google.pptx"
 echo "terminado $(date -u +%H:%M:%S)"; ls -la "$F"
