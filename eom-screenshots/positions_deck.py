@@ -59,6 +59,11 @@ if os.path.exists(f):
     for q in J['positions']: rows+=[(f"Ekubo {q['t0']} / {q['t1']}",q['t0'],f"{q['a0']:,.2f}",('position',q['url'])),('',q['t1'],f"{q['a1']:,.2f}",f"1 {q['t0']} = {q['price']:.6f} {q['t1']}")]
     rows+=[('Rewards allocated, '+q['campaign'],q['token'],f"{q['amount']:,.2f}",('claims',J['claims_url'])) for q in J['rewards']]
     grid('Starknet',f"Ekubo   ·   read {J['time'][:16]} UTC",['Position','Token','Amount','Source'],rows,[230,110,150,190],[('Wallet: ',None),(J['wallet'],J['pos_url'])])
+f=os.path.join(os.path.dirname(sys.argv[1]),'tac.json')
+if os.path.exists(f):
+    J=json.load(open(f)); rows=[(f"Request {q['id']}",q['time'],f"{q['amount']:,.6f}",'Pending' if not q['resolved'] else 'Processed '+q['resolved'][:10],('transaction',q['tx'])) for q in J['requests']]
+    pend=sum(q['amount'] for q in J['requests'] if not q['resolved']); rows+=[('Total pending','',f"{pend:,.6f}",'',''),('Held by redemption contract','',f"{J['vault_balance']:,.6f}",'',('contract',J['vault_url']))]
+    grid(J['token']+' redemptions on TAC',f"Status at block {J['tip']}   ·   {J['tip_time']} UTC"+(' (latest block available)' if J['stalled'] else ''),['','Requested (UTC)','Amount','Status','On-chain proof'],rows,[170,140,140,120,110],[('Wallet: ',None),(J['wallet'],J['wallet_url'])])
 f=os.path.join(os.path.dirname(sys.argv[1]),'crv.json')
 if os.path.exists(f):
     J=json.load(open(f)); Q=J['rows']

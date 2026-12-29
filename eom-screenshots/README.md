@@ -1,6 +1,6 @@
 # Capturas de fin de mes
 
-Genera las capturas y tablas de cierre: wallets en DeBank, exchange rates, SNX, stXTZ, staking de GRAM y NEAR, Starknet (Ekubo), CRV sin reclamar, y las páginas que se listen en `config.json` (Jupiter, Merkl, Bitcoin).
+Genera las capturas y tablas de cierre: wallets en DeBank, exchange rates, SNX, stXTZ, staking de GRAM y NEAR, Starknet (Ekubo), redeems pendientes de Midas en TAC, CRV sin reclamar, y las páginas que se listen en `config.json` (Jupiter, Merkl, Bitcoin, TAC).
 
 **Este repo es público.** Las direcciones y enlaces de cada wallet van en `config.json`, que git ignora. No lo subas. El formato está en `config.example.json`.
 
@@ -32,6 +32,7 @@ Cada script se puede lanzar suelto; la primera línea de cada uno dice cómo. `p
 - No hay que pulsar el botón de actualizar de DeBank: lanza cientos de peticiones por wallet y se atascan.
 - Google Slides reduce las imágenes a 2046 px de ancho. Por eso DeBank se captura a esa anchura: así no las reescala.
 - Los STRK de Ekubo son los asignados en la campaña; la API no dice si ya se reclamaron.
+- TAC: `tac_at.py` lee los eventos del explorador, porque el nodo público puede no responder. Si el último bloque tiene más de una hora, la slide lo dice. La captura es de la transacción que figure en `config.json`: si hay una petición nueva, hay que cambiar ese enlace.
 - `rates_at.py` hay que lanzarlo el mismo día: ONyc y kHYPE se leen en el momento, porque sus nodos no dan valores pasados. La tabla anota la hora real de lectura.
 - La captura de SNX solo entrega la dirección pública a la web. No firma nada.
 - Las capturas de DeBank se comprueban al hacerlas (que no quede contenido en blanco) y `check_deck.py` repasa la presentación entera.

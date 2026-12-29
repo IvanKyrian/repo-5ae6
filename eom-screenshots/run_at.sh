@@ -11,7 +11,8 @@ node pages_capture.js "$O/pos" > "$O/pages.log" 2>&1 & D=$!
 (sleep 20; python3 rates_at.py "$T" "$O/rates.json" > "$O/rates_at.log" 2>&1 && python3 crv_at.py "$O/rates.json" "$O/crv.json" > "$O/crv_at.log" 2>&1) & G=$!
 (sleep 20; python3 stake_at.py "$T" "$PREV" "$O/stake.json" > "$O/stake_at.log" 2>&1) & H=$!
 python3 starknet_at.py "$O/starknet.json" > "$O/starknet_at.log" 2>&1 & I=$!
-for x in "exact $E" "debank $A" "positions+rates $C" "pages $D" "rates_at+crv $G" "stake_at $H" "starknet $I"; do set -- $x; wait $2 && echo "$1 ok" || echo "$1 FALLO"; done
+python3 tac_at.py "$O/tac.json" > "$O/tac_at.log" 2>&1 & K=$!
+for x in "exact $E" "debank $A" "positions+rates $C" "pages $D" "rates_at+crv $G" "stake_at $H" "starknet $I" "tac $K"; do set -- $x; wait $2 && echo "$1 ok" || echo "$1 FALLO"; done
 echo "capturas listas $(date -u +%H:%M:%S)"
 python3 exact_deck.py "$O/exact" "$F" "$TITLE"; python3 debank_deck.py "$O/debank" "$F" "$TITLE"
 python3 rates_deck.py "$O/rates.json" "$O/rates" "$F" "$TITLE" | grep -c pantalla; python3 positions_deck.py "$O/stake.json" "$O/pos" "$F" "$TITLE"

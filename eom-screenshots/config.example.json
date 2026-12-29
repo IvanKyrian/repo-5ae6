@@ -32,5 +32,7 @@
  "starknet_wallet": "0x...",
  "debank_first": [
   "Wallet 1"
- ]
+ ],
+ "tac_vault": "0x...",
+ "tac_token": "TOKEN"
 }
