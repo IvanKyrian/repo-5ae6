@@ -24,7 +24,7 @@ const w=async()=>{ let t; while(t=q.shift()){ const [i,label,a]=t; const s=Date.
   r.info=await p.evaluate(()=>{const T=document.body.innerText; const y=e=>{const b=e.getBoundingClientRect();return{x:b.x,y:b.y+scrollY,w:b.width,h:b.height,c:String(e.className).slice(0,60),t:e.innerText.replace(/\s+/g,' ')}};
    return {text:T,total:(T.match(/\n\$[\d,]+/)||[''])[0].trim(),upd:(T.match(/Data updated\s*([^\n]*)/)||[])[1],sec:[...document.querySelectorAll('[class*="TokenWallet_container"],[class*="Project_project_"],[class*="Project_project"]')].map(y),H:document.documentElement.scrollHeight}});
   r.failed=await p.evaluate(()=>/Failed to load some protocols/.test(document.body.innerText)); r.time=new Date().toISOString().slice(0,19).replace('T',' ');
-  const f=`${out}/w${String(i).padStart(2,'0')}.png`; for(let k=0;k<4;k++){ await p.evaluate(()=>new Promise(o=>requestAnimationFrame(()=>requestAnimationFrame(o)))); const img=await p.screenshot({path:f,timeout:20000}); r.gap=await gap(chk,img); r.blank=r.gap>250; if(!r.blank) break; await p.waitForTimeout(1200); }
+  const f=`${out}/w${String(i).padStart(2,'0')}.png`; for(let k=0;k<4;k++){ await p.evaluate(()=>new Promise(o=>requestAnimationFrame(()=>requestAnimationFrame(o)))); const img=await p.screenshot({path:f,timeout:20000}); r.gap=await gap(chk,img); r.blank=r.gap>250 && !(await p.getByText('No assets yet',{exact:true}).count()); if(!r.blank) break; await p.waitForTimeout(1200); }
  }catch(e){r.err=e.message.split('\n')[0]}
  r.ms=Date.now()-s; res.push(r); await c.close(); } };
 await Promise.all([w(),w(),w(),w(),w()]); await b.close(); res.sort((a,b)=>a.i-b.i); fs.writeFileSync(out+'/res.json',JSON.stringify(res,null,1));
