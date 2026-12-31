@@ -61,5 +61,44 @@
     "0x<repayment>": 0
    }
   }
- ]
+ ],
+ "points": {
+  "title": "Points",
+  "subject": "Fund name",
+  "wallets": [
+   [
+    "Label",
+    "0x..."
+   ]
+  ],
+  "prev_label": "30 Nov 2026",
+  "pms_csv": "/path/portfolio.csv",
+  "sheet": [
+   "Valuation sheet",
+   "https://..."
+  ],
+  "prev_folder": [
+   "Previous evidence folder",
+   "https://..."
+  ],
+  "boost_check": "",
+  "mellow": {
+   "pms_symbol": "Mellow Points",
+   "total": 0,
+   "total_source": "",
+   "fdv": 0,
+   "supply": 0.1,
+   "to_points": 1.0,
+   "sheet_mark": 0
+  },
+  "symbiotic": {
+   "pms_symbol": "Symbiotic Points",
+   "total": 0,
+   "total_source": "",
+   "fdv": 0,
+   "supply": 0.1,
+   "to_points": 1.0,
+   "sheet_mark": 0
+  }
+ }
 }
