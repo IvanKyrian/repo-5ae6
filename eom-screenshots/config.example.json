@@ -43,5 +43,23 @@
   "loans": [
    "0x<transaction of each loan>"
   ]
- }
+ },
+ "loan_wallets": {
+  "0x...": "Wallet 1",
+  "0x....": "Borrower"
+ },
+ "loans": [
+  {
+   "name": "Borrower loan",
+   "short": "Borrower loan",
+   "wallet": "0x....",
+   "rate": 0.05,
+   "txs": [
+    "0x<each loan and repayment>"
+   ],
+   "interest_paid": {
+    "0x<repayment>": 0
+   }
+  }
+ ]
 }
