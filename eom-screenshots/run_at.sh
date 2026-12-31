@@ -12,9 +12,12 @@ node pages_capture.js "$O/pos" > "$O/pages.log" 2>&1 & D=$!
 (sleep 20; python3 stake_at.py "$T" "$PREV" "$O/stake.json" > "$O/stake_at.log" 2>&1) & H=$!
 python3 starknet_at.py "$O/starknet.json" > "$O/starknet_at.log" 2>&1 & I=$!
 python3 tac_at.py "$O/tac.json" > "$O/tac_at.log" 2>&1 & K=$!
-for x in "exact $E" "debank $A" "positions+rates $C" "pages $D" "rates_at+crv $G" "stake_at $H" "starknet $I" "tac $K"; do set -- $x; wait $2 && echo "$1 ok" || echo "$1 FALLO"; done
+M=; if python3 -c "import json;exit(not json.load(open('config.json')).get('midnight'))"; then mkdir -p "$O/mid"
+(sleep 20; python3 midnight_at.py "$T" "$O/midnight.json" > "$O/midnight_at.log" 2>&1 && node midnight_capture.js "$O/mid" > "$O/mid.log" 2>&1) & M=$!; fi
+for x in "exact $E" "debank $A" "positions+rates $C" "pages $D" "rates_at+crv $G" "stake_at $H" "starknet $I" "tac $K" ${M:+"midnight $M"}; do set -- $x; wait $2 && echo "$1 ok" || echo "$1 FALLO"; done
 echo "capturas listas $(date -u +%H:%M:%S)"
 python3 exact_deck.py "$O/exact" "$F" "$TITLE"; python3 debank_deck.py "$O/debank" "$F" "$TITLE"
+[ -f "$O/midnight.json" ] && python3 midnight_deck.py "$O/midnight.json" "$O/mid" "$F"
 python3 rates_deck.py "$O/rates.json" "$O/rates" "$F" "$TITLE" | grep -c pantalla; python3 positions_deck.py "$O/stake.json" "$O/pos" "$F" "$TITLE"
 python3 check_deck.py "$F"
 python3 to_google.py "$F" "$O/google.pptx"

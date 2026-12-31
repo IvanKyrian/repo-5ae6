@@ -33,6 +33,7 @@ Cada script se puede lanzar suelto; la primera línea de cada uno dice cómo. `p
 - Google Slides reduce las imágenes a 2046 px de ancho. Por eso DeBank se captura a esa anchura: así no las reescala.
 - Los STRK de Ekubo son los asignados en la campaña; la API no dice si ya se reclamaron.
 - TAC: `tac_at.py` lee los eventos del explorador, porque el nodo público puede no responder. Si el último bloque tiene más de una hora, la slide lo dice. La captura es de la transacción que figure en `config.json`: si hay una petición nueva, hay que cambiar ese enlace.
+- Morpho Midnight: DeBank enseña lo que se debe a vencimiento, porque es lo único que guarda el contrato. `midnight_at.py` calcula la deuda a la hora del cierre con los préstamos de `config.json` (`midnight.loans`) y su tipo fijo, y falla si no suman lo que devuelve `debt()`: cada renovación o devolución obliga a actualizar esa lista y el `market`. `midnight_deck.py` pone las slides detrás de las de DeBank de esa wallet; con la cifra del PMS y su hora como últimos argumentos añade la conciliación.
 - `rates_at.py` hay que lanzarlo el mismo día: ONyc y kHYPE se leen en el momento, porque sus nodos no dan valores pasados. La tabla anota la hora real de lectura.
 - La captura de SNX solo entrega la dirección pública a la web. No firma nada.
 - Las capturas de DeBank se comprueban al hacerlas (que no quede contenido en blanco) y `check_deck.py` repasa la presentación entera.
